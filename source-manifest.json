@@ -280,6 +280,30 @@
       "created_for": "Fall 2026 final review"
     },
     {
+      "id": "benefits-cliff",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter15/benefits-cliff.html",
+      "chapter": "Chapter 15",
+      "title": "Poverty Trap & Benefits Cliff Simulator",
+      "topics": "Household work decisions, hypothetical safety-net benefit phaseouts and cliffs, net resources, effective marginal tax rates, and poverty measures.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
+      "id": "income-inequality",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter15/income-inequality.html",
+      "chapter": "Chapter 15",
+      "title": "Income Inequality & Redistribution Lab",
+      "topics": "Poverty versus inequality, quintiles, Lorenz curves, Gini coefficients, progressive taxation, transfers, and opportunity-enhancing income changes.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
       "id": "uncertainty",
       "repo": "ECO201",
       "source_path": "Chapter16/ECO201_Chapter16_Interactive_Lab.html",
