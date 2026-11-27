@@ -259,7 +259,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   <p class="benchmark"><strong>Real-world price check:</strong> <a href="https://epoch.ai/data/ai-chip-sales-documentation/methodology" target="_blank" rel="noopener noreferrer">Epoch AI’s semiconductor price research</a> puts A100 accelerators around <strong>$10k–$15k</strong> in 2022–23, H100s around <strong>$27k–$35k</strong> in 2023, and GB200 systems at approximately <strong>$33k–$42k per GPU</strong> in later generations. These are <em>different products</em>, not like-for-like inflation: Epoch estimates that the <strong>same H100/H200 product group actually became less expensive</strong> from 2023 to 2025. The graph shows economic price <em>pressure</em> for a changing category of high-end AI accelerators, not a literal market transaction series.</p>
   <p class="footer"><strong>Scope and sources:</strong> Historical shift explanations draw on <a href="https://investor.nvidia.com/news/press-release-details/2023/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2024/" target="_blank" rel="noopener noreferrer">NVIDIA</a>, <a href="https://investor.tsmc.com/static/annualReports/2023/english/index.html" target="_blank" rel="noopener noreferrer">TSMC</a>, and <a href="https://epoch.ai/data/ai-chip-sales" target="_blank" rel="noopener noreferrer">Epoch AI’s shipment research</a>. The October 2026 assessment uses TSMC’s October 15, 2026 earnings materials. <strong>All graph price and quantity levels are educational assumptions;</strong> their units describe chip goods, not stock shares or company values. <strong>2028 is a hypothetical supply catch-up scenario, not a forecast.</strong></p>
   <div class="sr-only" id="liveDescription" role="status" aria-live="polite" aria-atomic="true"></div>
-</main>
+<p class="eco201-model-note" style="margin:1rem auto;padding:.75rem;max-width:1100px;border:1px solid #CCC9B8;background:white;color:#000">Data distinction: the dollar prices and quarterly chip quantities shown are outputs of an illustrative linear market model, not observed chip transaction prices or sales estimates. The cited historical events and company revenue figures provide context only.</p></main>
 <script>
 'use strict';
 // Inverse demand: price ($thousands/chip) = 14 + d - 0.5q;
@@ -366,8 +366,8 @@ const equilibrium = (d,s) => {
   const q = (6+d+s)/3;
   return {q,p:P_D(q,d)};
 };
-const chipCount = q => q >= 10 ? (q/10).toFixed(1)+' million' : (Math.round(q)*100000).toLocaleString('en-US');
-const chipPrice = p => (Math.round(p)*1000).toLocaleString('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
+const chipCount = q => Math.round(q*100000).toLocaleString('en-US');
+const chipPrice = p => Math.round(p*1000).toLocaleString('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
 const countMillions = q => (q/10).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'M';
 const baseEq = equilibrium(0,0);
 const ns='http://www.w3.org/2000/svg';

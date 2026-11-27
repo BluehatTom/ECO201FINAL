@@ -108,10 +108,10 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
 
 <header class="site" data-eco201-original-header><div class="site-inner"><div class="brand">Miami University · Economics Interactive Lab</div><a href="../index.html">ECO 201 labs</a></div></header>
 <main id="main">
-<div class="heading"><div><div class="eyebrow">Chapter 20 · Globalization and Protectionism</div><h1>Trade Policy Showdown</h1></div><div class="tag" id="progress">Ready to start</div></div>
+<div class="heading"><div><div class="eyebrow">Chapter 20 · Globalization and Protectionism</div><h1>Trade Policy Showdown</h1></div><div class="tag" id="progress" aria-live="polite" aria-atomic="true">Ready to start</div></div>
 <div class="workspace">
 <section class="card game-card" id="game" aria-label="Classroom game">
-<div id="screen"></div>
+<div id="screen" aria-live="polite" aria-atomic="true"></div>
 <div class="actions">
 <button id="back" class="secondary" type="button">Previous</button>
 <button id="reveal" type="button">Reveal answer</button>
@@ -186,7 +186,7 @@ function renderTeams(){
  label.htmlFor="name"+i;label.textContent="Team "+(i+1)+" name";
  input.id="name"+i;input.value=names[i];input.maxLength=24;
  input.addEventListener("input",(function(k){return function(e){names[k]=e.target.value}})(i));
- var choose=document.createElement("button");choose.type="button";choose.className="secondary team-select";choose.textContent="Score this team";choose.setAttribute("aria-label","Select "+(names[i]||"Team "+(i+1))+" for scoring");choose.addEventListener("click",(function(k){return function(){selectTeam(k)}})(i));col.append(label,input,choose);
+ var choose=document.createElement("button");choose.type="button";choose.className="secondary team-select";choose.textContent="Score this team";choose.setAttribute("aria-label","Select team "+(i+1)+" for scoring");choose.addEventListener("click",(function(k){return function(){selectTeam(k)}})(i));col.append(label,input,choose);
  var points=document.createElement("div");points.className="points";
  var strong=document.createElement("strong");strong.id="total"+i;strong.textContent=total(i);
  var small=document.createElement("small");small.textContent="of 28 points";
@@ -201,7 +201,7 @@ function renderTeams(){
 }
 function selectTeam(i){
  selectedTeam=i;
- Array.from($("teams").children).forEach(function(node,k){node.style.outline=k===i?"2px solid #174b73":"none";node.style.outlineOffset="1px";node.style.borderRadius="5px"});
+ Array.from($("teams").children).forEach(function(node,k){node.querySelector('.team-select').setAttribute('aria-pressed',String(k===i));node.style.outline=k===i?"2px solid #174b73":"none";node.style.outlineOffset="1px";node.style.borderRadius="5px"});
  $("roundPoints").disabled=round<1||round>7;
  $("roundPoints").value=round>=1&&round<=7?grades[i][round-1]:0;
  var name=names[i]||"Team "+(i+1);

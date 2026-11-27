@@ -205,7 +205,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
           <input id="quantity" type="range" min="0" max="60" step="1" value="30" aria-orientation="vertical" aria-describedby="quantityUnits quantityHelp">
           <span class="end-value">Min 0</span>
         </div>
-        <p id="quantityHelp" class="slider-help">Amount of Good 1 shipped. Max adjusts automatically.</p>
+        <p id="quantityHelp" class="slider-help">Amount of Good 1 shipped. The maximum is limited by the exporter's production and the importer's available Good 2 payment, not by the importer's own production capacity for Good 1.</p>
       </div>
     </div>
     <button class="btn secondary trade-reset" id="reset" type="button">Reset controls</button>
@@ -314,8 +314,8 @@ function loadScenario(){
 }
 function calculate(){
  var term=Number(rate.value),s=specialists(),giver=s[0],receiver=s[1];
- var feasible=Math.min(current.max[giver][0],current.max[receiver][0],current.max[receiver][1]/term);
- var bound=Math.max(0,Math.floor(feasible));
+ var feasible=Math.min(current.max[giver][0],current.max[receiver][1]/term);
+ var bound=Math.max(0,Math.floor(feasible+1e-9));
  quantity.max=String(bound);
  $("quantityMax").textContent=fmt(bound);
  quantity.value=String(clamp(Number(quantity.value),0,bound));
@@ -370,7 +370,7 @@ function update(){
  $("termsText").textContent=termOK?"Between both costs":"Outside / at a cost";
  var msg="Trade: "+current.countries[m.giver]+" sends "+fmt(m.units)+" "+current.goods[0]+"; "+current.countries[m.receiver]+" sends "+fmt(m.paid)+" "+current.goods[1]+". ";
  if(m.units===0)msg+="No trade occurs; neither country has a post-trade gain.";
- else if(termOK)msg+="The exchange rate lies between the countries' opportunity costs ("+fmt(low)+" and "+fmt(high)+"). Both countries consume beyond their own PPF.";
+ else if(termOK)msg+="The exchange rate lies between the countries' opportunity costs ("+fmt(low)+" and "+fmt(high)+"). Both countries can consume combinations beyond their own PPF; this shows expanded consumption possibilities, not proof of preference-based welfare gains for every possible bundle.";
  else msg+="At this exchange rate, one or both countries do not gain relative to domestic production. Compare the consumption points with each PPF.";
  $("tradeStatus").textContent=msg;
  $("outcomes").innerHTML=current.countries.map(function(c,i){var production=m.produced[i],consumption=m.consumed[i];return "<tr><th scope='row'>"+c+"</th><td>"+fmt(current.max[i][0]/2)+" / "+fmt(current.max[i][1]/2)+"</td><td>"+fmt(production[0])+" / "+fmt(production[1])+"</td><td>"+fmt(consumption[0])+" / "+fmt(consumption[1])+"</td><td>"+m.status[i]+"</td></tr>"}).join("");

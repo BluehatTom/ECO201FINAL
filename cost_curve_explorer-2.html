@@ -155,7 +155,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       </div>
 
       <div style="margin-top:20px" class="small">
-        <h3>Model used in this lab</h3>
+        <h3>Model used in this lab</h3><p id="cost-limit-note" class="muted" aria-live="polite"></p>
         <p><span class="formula">AVC = a − bQ + cQ²</span></p>
         <p><span class="formula">ATC = Fixed Cost ÷ Q + AVC</span></p>
         <p><span class="formula">MC = a − 2bQ + 3cQ²</span></p>
@@ -231,6 +231,11 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   function pathFor(d,key,x,y){return d.map((r,i)=>(i?'L':'M')+x(r.q).toFixed(1)+','+y(r[key]).toFixed(1)).join(' ')}
   function renderFullTable(){const rows=[];for(let q=20;q<=100;q+=10){const v=vals(q);rows.push(`<tr><th scope="row">${q}</th><td>${money(v.afc)}</td><td>${money(v.avc)}</td><td>${money(v.atc)}</td><td>${money(v.mc)}</td></tr>`)}$('#fullData').innerHTML=rows.join('')}
   function render(){
+    // Positive marginal cost across the entire nonnegative-output domain requires b² <= 3ac.
+    eff.max='0.12';
+    const maxB=Math.min(.12,Math.floor(Math.sqrt(3*(+base.value)*(+cong.value))/.005+1e-10)*.005);
+    eff.value=String(Math.min(+eff.value,maxB));eff.max=String(maxB);
+    $('#cost-limit-note').textContent='Efficiency coefficient is limited to '+maxB.toFixed(3)+' under these base-cost and congestion assumptions to keep marginal cost nonnegative.';
     $('#fixedOut').textContent='$'+(+fixed.value).toFixed(0);$('#baseOut').textContent='$'+(+base.value).toFixed(2);$('#efficiencyOut').textContent=(+eff.value).toFixed(3);$('#congestionOut').textContent=(+cong.value).toFixed(5);$('#qOut').textContent=qSlider.value;
     const d=data(), maxRaw=Math.max(...d.flatMap(r=>[r.atc,r.avc,r.mc])), ymax=Math.max(20,Math.ceil(maxRaw/5)*5);
     const x=q=>L+((q-QMIN)/(QMAX-QMIN))*W, y=v=>B-(v/ymax)*H;
@@ -241,15 +246,15 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     labels.appendChild(el('text',{x:(L+R)/2,y:410,'text-anchor':'middle','font-size':'14','font-weight':'700',fill:'var(--viz-text)'},'Output (Q)'));
     labels.appendChild(el('text',{x:17,y:(T+B)/2,transform:'rotate(-90 17 '+((T+B)/2)+')','text-anchor':'middle','font-size':'14','font-weight':'700',fill:'var(--viz-text)'},'Cost per unit ($)'));
     ['atc','avc','mc'].forEach(k=>paths[k].setAttribute('d',pathFor(d,k,x,y)));
-    const mA=minOf(d,'avc'),mT=minOf(d,'atc');
-    [{r:mA,key:'avc',txt:'Min AVC'},{r:mT,key:'atc',txt:'Min ATC'}].forEach(o=>{minima.appendChild(el('circle',{cx:x(o.r.q),cy:y(o.r[o.key]),r:5,class:'minDot'}));minima.appendChild(el('text',{x:x(o.r.q)+8,y:y(o.r[o.key])-8,'font-size':'12','font-weight':'700',fill:'var(--viz-text)'},o.txt))});
+    const par=params(),qa=par.b/(2*par.c);let lo=.001,hi=Math.max(200,qa*2);while(2*par.c*hi-par.b-par.F/(hi*hi)<0)hi*=2;for(let i=0;i<80;i++){const mid=(lo+hi)/2;if(2*par.c*mid-par.b-par.F/(mid*mid)<0)lo=mid;else hi=mid;}const qt=(lo+hi)/2,mA={q:qa,...vals(qa)},mT={q:qt,...vals(qt)};
+    [{r:mA,key:'avc',txt:'Min AVC'},{r:mT,key:'atc',txt:'Min ATC'}].filter(o=>o.r.q>=QMIN&&o.r.q<=QMAX).forEach(o=>{minima.appendChild(el('circle',{cx:x(o.r.q),cy:y(o.r[o.key]),r:5,class:'minDot'}));minima.appendChild(el('text',{x:x(o.r.q)+8,y:y(o.r[o.key])-8,'font-size':'12','font-weight':'700',fill:'var(--viz-text)'},o.txt))});
     const q=+qSlider.value,v=vals(q),xx=x(q);selection.appendChild(el('line',{x1:xx,y1:T,x2:xx,y2:B,class:'guide'}));
     [['atc','var(--viz-series-2)'],['avc','var(--viz-series-3)'],['mc','var(--viz-series-4)']].forEach(([k,col])=>selection.appendChild(el('circle',{cx:xx,cy:y(v[k]),r:5,fill:col,class:'selectedDot'})));
     const end=d[d.length-1];[['ATC','atc',-12],['AVC','avc',4],['MC','mc',0]].forEach(([txt,k,off])=>labels.appendChild(el('text',{x:R-6,y:clamp(y(end[k])+off,T+12,B-6),'text-anchor':'end','font-size':'13','font-weight':'700',fill:k==='atc'?'var(--viz-series-2)':k==='avc'?'var(--viz-series-3)':'var(--viz-series-4)'},txt)));
     $('#readout').innerHTML=`<div class="metric atcKey"><div class="small muted">Average total cost</div><div style="font-size:1.25rem;font-weight:700">${money(v.atc)}</div><div class="small">per unit</div></div><div class="metric avcKey"><div class="small muted">Average variable cost</div><div style="font-size:1.25rem;font-weight:700">${money(v.avc)}</div><div class="small">per unit</div></div><div class="metric mcKey"><div class="small muted">Marginal cost</div><div style="font-size:1.25rem;font-weight:700">${money(v.mc)}</div><div class="small">next unit</div></div>`;
-    let msg;if(v.mc<v.avc)msg=`At Q = ${q}, MC is below both averages. Producing another unit pulls AVC and ATC downward.`;else if(v.mc<v.atc)msg=`At Q = ${q}, MC is above AVC but below ATC. AVC is being pulled upward, while ATC is still being pulled downward.`;else msg=`At Q = ${q}, MC is above both averages. Producing another unit pulls both AVC and ATC upward.`;
+    const relation=(avg)=>Math.abs(v.mc-avg)<1e-7?'is at its minimum':v.mc<avg?'is falling':'is rising';let msg='At Q = '+q+', AVC '+relation(v.avc)+'; ATC '+relation(v.atc)+'. These are local continuous-output relationships.';
     $('#interpretation').innerHTML='<strong>What the graph is saying:</strong> '+msg;
-    $('#mins').innerHTML=`<strong>Current minimums:</strong><br>AVC reaches its minimum near <strong>Q = ${mA.q}</strong>, where MC ≈ AVC at ${money(mA.avc)}.<br>ATC reaches its minimum near <strong>Q = ${mT.q}</strong>, where MC ≈ ATC at ${money(mT.atc)}.`;
+    $('#mins').innerHTML=`<strong>Calculated minima:</strong><br>AVC is minimized at Q = ${mA.q.toFixed(2)}, where MC = AVC at ${money(mA.avc)}${mA.q<QMIN||mA.q>QMAX?' (outside the plotted range)':''}.<br>ATC is minimized at Q = ${mT.q.toFixed(2)}, where MC = ATC at ${money(mT.atc)}${mT.q<QMIN||mT.q>QMAX?' (outside the plotted range)':''}.`;
     $('#dataRow').innerHTML=`<tr><th scope="row">${q}</th><td>${money(v.afc)}</td><td>${money(v.avc)}</td><td>${money(v.atc)}</td><td>${money(v.mc)}</td></tr>`;
     qSlider.setAttribute('aria-valuetext',`Output ${q} units. Average total cost ${money(v.atc)} per unit. Average variable cost ${money(v.avc)} per unit. Marginal cost ${money(v.mc)} for the next unit.`);
     svg.setAttribute('aria-label',`Cost graph at output ${q}. Average total cost ${money(v.atc)}, average variable cost ${money(v.avc)}, marginal cost ${money(v.mc)}.`);
@@ -257,8 +262,8 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   }
   [fixed,base,eff,cong,qSlider].forEach(i=>i.addEventListener('input',()=>{$$('.preset').forEach(b=>b.classList.remove('active'));render()}));
   const presets={rent:{F:360,a:8,b:.08,c:.0008},wages:{F:180,a:10,b:.075,c:.00085},productive:{F:180,a:7,b:.10,c:.00065},crowded:{F:180,a:8,b:.06,c:.00125}};
-  $$('.preset').forEach(btn=>btn.addEventListener('click',()=>{const p=presets[btn.dataset.preset];fixed.value=p.F;base.value=p.a;eff.value=p.b;cong.value=p.c;$$('.preset').forEach(b=>b.classList.toggle('active',b===btn));render()}));
-  $('#resetBtn').addEventListener('click',()=>{fixed.value=180;base.value=8;eff.value=.08;cong.value=.0008;qSlider.value=60;$$('.preset').forEach(b=>b.classList.remove('active'));$('#quizFeedback').textContent='';$('#quiz').reset();render()});
+  $$('.preset').forEach(btn=>btn.addEventListener('click',()=>{const p=presets[btn.dataset.preset];eff.max='0.12';fixed.value=p.F;base.value=p.a;eff.value=p.b;cong.value=p.c;$$('.preset').forEach(b=>b.classList.toggle('active',b===btn));render()}));
+  $('#resetBtn').addEventListener('click',()=>{eff.max='0.12';fixed.value=180;base.value=8;eff.value=.08;cong.value=.0008;qSlider.value=60;$$('.preset').forEach(b=>b.classList.remove('active'));$('#quizFeedback').textContent='';$('#quiz').reset();render()});
   $('#quiz').addEventListener('submit',e=>{e.preventDefault();const pick=$('input[name=quiz]:checked'),out=$('#quizFeedback');if(!pick){out.textContent='Choose an answer first.';return}if(pick.value==='b')out.innerHTML='<span class="good">Correct.</span> Fixed cost is part of ATC, but not AVC or MC. Try the “Rent rises” scenario and watch the graph.';else out.innerHTML='<strong>Not quite.</strong> Rent is a fixed cost. It raises fixed cost per unit and therefore ATC, but it does not change the variable cost of producing an additional unit.'});
   const defs={atc:'Average total cost equals total cost divided by output. It includes both fixed and variable costs.',avc:'Average variable cost equals variable cost divided by output. It excludes fixed costs.',mc:'Marginal cost is the additional cost of producing one more unit. It crosses AVC and ATC at their minimum points.'};
   $$('.explainBtn').forEach(btn=>btn.addEventListener('click',()=>{$('#interpretation').innerHTML=`<strong>${btn.textContent.replace('Explain ','')}:</strong> ${defs[btn.dataset.curve]}`}));

@@ -207,7 +207,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   const lrsPath=$('#lrsPath');
   const svg=$('#chart');
 
-  const L=70,R=700,T=25,B=370,W=R-L,H=B-T,QMAX=120,PMAX=12;
+  const L=70,R=700,T=25,B=370,W=R-L,H=B-T,QMAX=120,PMAX=14;
   const x=q=>L+(q/QMAX)*W;
   const y=p=>B-(p/PMAX)*H;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -246,16 +246,9 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   }
 
   function intersectionDemandWith(fn){
-    let best={q:0,p:0,d:Infinity};
-    for(let q=0;q<=QMAX;q+=.05){
-      const pD=d2(q);
-      const pS=fn(q);
-      const d=Math.abs(pD-pS);
-      if(d<best.d){
-        best={q,p:(pD+pS)/2,d};
-      }
-    }
-    return best;
+    // Both supply curves are linear in this teaching model.
+    const intercept=fn(0),slope=fn(1)-intercept,q=(d2(0)-intercept)/(demandSlope+slope);
+    return {q,p:d2(q),d:0};
   }
 
   function initialEq(){
@@ -284,12 +277,12 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   }
 
   function path(fn){
-    let d='';
-    for(let q=0;q<=QMAX;q+=2){
-      const p=fn(q);
-      d+=(q===0?'M':'L')+x(q).toFixed(1)+','+y(clamp(p,0,PMAX)).toFixed(1);
-    }
-    return d;
+    const slope=(fn(QMAX)-fn(0))/QMAX,intercept=fn(0);
+    let a=0,b=QMAX;
+    if(slope>0){a=Math.max(a,-intercept/slope);b=Math.min(b,(PMAX-intercept)/slope);}
+    else if(slope<0){a=Math.max(a,(PMAX-intercept)/slope);b=Math.min(b,-intercept/slope);}
+    else if(intercept<0||intercept>PMAX)return '';
+    return a>b?'':'M'+x(a).toFixed(1)+','+y(fn(a)).toFixed(1)+'L'+x(b).toFixed(1)+','+y(fn(b)).toFixed(1);
   }
 
   function point(q,p,cls,r=6){
@@ -313,7 +306,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     });
 
     $$('.stepButtons button').forEach(b=>{
-      b.classList.toggle('active',+b.dataset.step===step);
+      b.classList.toggle('active',+b.dataset.step===step);b.setAttribute('aria-pressed',String(+b.dataset.step===step));
     });
 
     const e1=initialEq();
@@ -325,7 +318,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     marks.innerHTML='';
     labels.innerHTML='';
 
-    [0,2,4,6,8,10,12].forEach(p=>{
+    [0,2,4,6,8,10,12,14].forEach(p=>{
       const yy=y(p);
       grid.appendChild(el('line',{x1:L,y1:yy,x2:R,y2:yy,class:'gridline'}));
       labels.appendChild(el('text',{
