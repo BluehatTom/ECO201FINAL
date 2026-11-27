@@ -8,6 +8,54 @@
   },
   "apps": [
     {
+      "id": "scarcity",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter01/scarcity-allocation.html",
+      "chapter": "Chapter 1",
+      "title": "Scarcity & Resource Allocation Game",
+      "topics": "Allocate limited resources, compare marginal benefits and opportunity costs, and discover trade-offs.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
+      "id": "circular",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter01/circular-flow.html",
+      "chapter": "Chapter 1",
+      "title": "Circular Flow Simulator",
+      "topics": "Trace real resources and monetary flows between households and firms in the product and labor markets.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
+      "id": "budget",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter02/budget-constraint.html",
+      "chapter": "Chapter 2",
+      "title": "Budget Constraint & Opportunity Cost Explorer",
+      "topics": "Change income, prices and quantities; distinguish attainable bundles, trade-offs and opportunity cost.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
+      "id": "ppf",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter02/production-possibilities.html",
+      "chapter": "Chapter 2",
+      "title": "Production Possibilities Frontier Simulator",
+      "topics": "Explore productive efficiency, increasing opportunity cost, idle resources, and outward or inward shifts.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
       "id": "supply",
       "repo": "SimTests",
       "source_path": "supply_demand_explorer (2).html",
