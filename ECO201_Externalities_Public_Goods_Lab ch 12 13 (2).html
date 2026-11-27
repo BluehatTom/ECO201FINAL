@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECO 201 | Externalities & Public Goods Policy Lab</title>
+<style>
+:root{color-scheme:light;--ink:#14243a;--muted:#4c5969;--red:#a61c33;--teal:#176d76;--blue:#1d617a;--bg:#f3f6f9;--border:#cbd6df;--white:#fff;--soft:#ecf4f6;--gold:#7c4805}*{box-sizing:border-box}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);font-size:17px;line-height:1.47}
+a{color:var(--blue)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #f59e0b;outline-offset:3px}
+.skip{position:absolute;left:-500px;top:0;padding:12px;background:#fff;z-index:10}.skip:focus{left:12px}
+header{background:#14243a;color:#fff;padding:30px 5% 27px}header .eyebrow{color:#ffb8c6;font-size:.82rem;letter-spacing:.07em;font-weight:800}h1{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.17;margin:.45rem 0 .65rem}header p{max-width:68ch;color:#e1edf5;margin:.3rem 0}
+main{max-width:1280px;margin:auto;padding:24px 22px 60px}.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}.tabs button{padding:12px 18px;background:#fff;border:2px solid #7c90a2;border-radius:12px;font-weight:800;color:var(--ink)}.tabs button[aria-selected=true]{border-color:var(--red);background:#ffeef0;color:#7e1025;text-decoration:underline;text-underline-offset:4px}
+.panel{border:1px solid var(--border);border-radius:14px;background:#fff;padding:20px;box-shadow:0 4px 18px rgba(13,33,55,.05)}.panel h2{margin:0 0 8px;font-size:1.5rem}.panel>p{margin:0 0 17px;color:var(--muted)}.policy-layout{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(350px,1.35fr);gap:18px}.controls{background:#f7f9fb;border:1px solid var(--border);border-radius:12px;padding:18px}.control{margin:0 0 20px}.control label{display:block;font-weight:800;margin-bottom:10px}.control output{font-weight:800;color:var(--red)}input[type=range]{display:block;width:100%;accent-color:var(--red);margin:12px 0;cursor:pointer}.rangeend{display:flex;justify-content:space-between;color:var(--muted);font-size:.83rem}.hint{font-size:.92rem;color:var(--muted);margin:.25rem 0 1rem}.primary{border:0;border-radius:10px;background:#a61c33;color:#fff;padding:11px 15px;font-weight:800}.primary:hover{background:#83142b}.secondary{border:2px solid #176d76;border-radius:10px;background:#fff;color:#105d67;padding:10px 14px;font-weight:800}.secondary:hover{background:#e2f2f2}
+figure{margin:0}.plot{width:100%;height:auto;max-height:510px;min-height:300px;border:1px solid #d6e1e7;border-radius:10px;background:#fff}.plot text{font-family:Arial,Helvetica,sans-serif;fill:#14243a}.plot .axis{stroke:#293c50;stroke-width:2}.plot .grid{stroke:#e5eaf0;stroke-width:1}.plot .private{stroke:#1d617a;stroke-width:4;stroke-dasharray:12 6;fill:none}.plot .supply{stroke:#14243a;stroke-width:4;fill:none}.plot .social{stroke:#a61c33;stroke-width:4;fill:none}.plot .tax{stroke:#777f89;stroke-width:3;stroke-dasharray:3 8;fill:none}.plot .mark{stroke:#44546a;stroke-width:1.8;stroke-dasharray:5 5;opacity:.88}.plot .point{stroke:#fff;stroke-width:2}.plot .marker-tag{fill:#14243a;stroke:#14243a;stroke-width:1.2}.plot .marker-tag-label{fill:#fff;font-weight:800}
+.marker-guide{margin-top:22px;padding:13px 14px;background:#fff;border:1px solid #aebfcc;border-radius:12px}.marker-guide h3{font-size:1.07rem;line-height:1.3;margin:0 0 9px}.marker-guide dl{margin:0}.marker-guide dt{font-weight:800;margin-top:11px}.marker-guide dd{font-size:.89rem;color:#35475a;line-height:1.38;margin:3px 0 0}.marker-code{display:inline-flex;align-items:center;justify-content:center;min-width:1.8em;height:1.8em;border-radius:6px;margin-right:4px;background:#14243a;color:#fff;font-size:.9rem}.marker-note{margin:13px 0 0;padding:10px;background:#ebf2f6;border-radius:8px;color:#26394d;font-size:.9rem}.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:8px 2px 2px}.legend span{font-weight:700;font-size:.84rem}.swatch{display:inline-block;border-top:4px solid #14243a;width:30px;vertical-align:middle;margin-right:7px}.swatch.private{border-color:#1d617a;border-top-style:dashed}.swatch.social{border-color:#a61c33}.swatch.policy{border-color:#797979;border-top-style:dotted}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}.metric{padding:12px;background:#f5f8fa;border:1px solid #d3dfe7;border-radius:10px}.metric strong{display:block;color:#4b5969;font-size:.85rem}.metric output{font-size:1.65rem;font-weight:900;display:block;font-variant-numeric:tabular-nums}.status{background:#e8f3f1;border-left:6px solid #176d76;padding:12px 16px;border-radius:7px;font-weight:700;margin:15px 0}.challenge{border-top:1px solid #d3dfe7;padding-top:14px;margin-top:18px}.challenge h3{margin:.3rem 0}.challenge ol{padding-left:24px;margin:.4rem 0}.challenge li{margin:5px 0}
+#goods[hidden],#economics[hidden]{display:none}.decision-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.decision-grid fieldset{border:1px solid #afbecb;border-radius:10px;padding:15px}.decision-grid legend{font-weight:800;padding:0 8px}.decision-grid label{display:block;margin:7px 0;padding:5px}.decision-grid input{margin-right:9px;accent-color:#a61c33}.payoff{width:100%;border-collapse:collapse;margin:22px 0}.payoff th,.payoff td{border:1px solid #a7b7c6;padding:12px;text-align:center}.payoff th{background:#e8eff4}.payoff td.active{background:#d8f0ea;outline:3px solid #176d76;outline-offset:-3px;font-weight:900}.welfare{background:#fff7e8;padding:14px;border-left:5px solid #9a5b0b;border-radius:6px}.details{border:1px solid #cad7df;padding:14px;border-radius:10px;margin:14px 0}details summary{cursor:pointer;font-weight:800}footer{max-width:1250px;margin:auto;padding:0 22px 30px;color:#48596b;font-size:.85rem}@media(max-width:900px){.policy-layout{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}@media(max-width:650px){.metrics{grid-template-columns:1fr 1fr}.decision-grid{grid-template-columns:1fr}.tabs button{flex:1 1 100%}.panel{padding:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style data-eco201-theme="miami">/* ECO 201 Miami theme, Fall 2026. Source: https://miamioh.edu/brand/style/ and https://miamioh.edu/brand/style/typography.html. Keep chart series colors and instructional state distinct. */
+:root{color-scheme:light;--eco-red:#C41230;--eco-accent:#AD102A;--eco-white:#FFFFFF;--eco-warm:#FAF9F7;--eco-tan:#EDECE2;--eco-ink:#000000;--eco-muted:#666666;--eco-slate:#3E5468;--eco-border:#CCC9B8;--eco-font:"Proxima Nova",Arial,Helvetica,sans-serif}
+html{color-scheme:light}
+body{font-family:var(--eco-font)!important;background:var(--eco-warm)!important}
+button,input,select,textarea{font-family:var(--eco-font)!important}
+h1,h2,h3,h4{font-family:var(--eco-font)!important}
+a{ text-underline-offset:.16em }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--eco-slate)!important;outline-offset:3px!important;box-shadow:0 0 0 2px #fff!important}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--eco-red)}
+.eco201-masthead{box-sizing:border-box;background:var(--eco-red)!important;color:#fff!important;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.55rem 1.25rem;margin:0!important;padding:.7rem clamp(1rem,3vw,2rem)!important;border:0;font-family:var(--eco-font)!important;line-height:1.35;min-width:0;max-width:none!important}
+.eco201-masthead .eco201-institution{font-size:1.04rem;font-weight:700;display:block;color:#fff!important}
+.eco201-masthead .eco201-context{font-size:.875rem;display:block;color:#fff!important}
+.eco201-masthead a{font-size:.95rem;font-weight:700;color:#fff!important;text-decoration:underline!important;text-underline-offset:.18em;padding:.25rem .1rem;white-space:normal}
+.eco201-masthead a:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 0 2px #000!important}
+.eco201-page-title{font-size:clamp(1.45rem,3vw,2rem)!important;line-height:1.2!important;color:#000!important;background:#fff!important;margin:0!important;padding:1rem clamp(1rem,3vw,2rem)!important;border-bottom:2px solid var(--eco-red)}
+.eco201-skip{position:absolute;left:1rem;top:0;transform:translateY(-200%);z-index:10000;background:#fff;color:#000;padding:.8rem;font-weight:700}
+.eco201-skip:focus{transform:none}
+header[data-eco201-original-header]{background:#fff!important;color:#000!important;border-top:0!important;border-bottom:2px solid var(--eco-red)!important;box-shadow:none!important}
+header[data-eco201-original-header] :is(h1,h2,p,.dek,.subtitle,.brand,.course-id,.course,.crumb,.eyebrow,.chapter-tag){color:#000!important}
+header[data-eco201-original-header] :is(a,.eyebrow){color:var(--eco-accent)!important}
+header[data-eco201-original-header] :is(.chapter-tag,.hero-note){color:var(--eco-ink)!important;background:#fff!important;border-color:var(--eco-border)!important}
+header[data-eco201-original-header] .brand{display:none!important}
+header[data-eco201-original-header] .brand+.crumb,header[data-eco201-original-header] .brand+.course{margin-top:0!important}
+@media(max-width:480px){.eco201-masthead{padding:.65rem 1rem!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.eco201-masthead{background:white!important;color:black!important;border-bottom:2px solid #000!important}.eco201-masthead *{color:black!important}.eco201-masthead a{display:none!important}}
+:root{--red:#C41230;--red-d:#AD102A;--red-dark:#AD102A;--redDark:#AD102A;--miami:#C41230;--miami-dark:#AD102A;--accent:#C41230;--viz-accent:#C41230;--viz-accent-bg:#EDECE2;--ink:#000000;--text:#000000;--muted:#666666;--viz-text:#000000;--viz-muted:#666666;--bg:#FAF9F7;--paper:#FFFFFF;--surface:#FFFFFF;--card:#FFFFFF;--viz-card:#FFFFFF;--viz-panel:#FAF9F7;--white:#FFFFFF;--line:#CCC9B8;--border:#CCC9B8;--edge:#CCC9B8;--viz-border:#CCC9B8;--focus:#3E5468;--ring:#EFDB72;--radius:8px}
+.card,.panel,.guide,.hub-card,.tool-card{border-radius:8px!important;box-shadow:none!important}
+button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
+button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+</style></head>
+<body>
+<a href="#main" class="skip">Skip to the lab</a>
+<div class="eco201-masthead"><div><span class="eco201-institution">Miami University</span><span class="eco201-context">Department of Commerce &nbsp;·&nbsp; ECO 201 &nbsp;·&nbsp; Chapters 12–13</span></div><a href="index.html">All learning labs</a></div>
+
+<header data-eco201-original-header><div class="eyebrow">ECO 201 · APPLIED MICROECONOMICS</div><h1>Externalities &amp; Public Goods Policy Lab</h1><p>Experiment with market outcomes, try corrective policies, and discover why individually rational choices can leave a public good unfunded.</p></header>
+<main id="main">
+<div class="tabs" role="tablist" aria-label="Choose a learning lab">
+<button type="button" id="tab-negative" role="tab" aria-controls="economics" aria-selected="true">1 · Pollution costs</button>
+<button type="button" id="tab-positive" role="tab" aria-controls="economics" aria-selected="false">2 · Spillover benefits</button>
+<button type="button" id="tab-goods" role="tab" aria-controls="goods" aria-selected="false">3 · Public-goods game</button>
+</div>
+<section class="panel" id="economics" role="tabpanel" aria-labelledby="tab-negative" tabindex="0">
+<h2 id="econ-title">Pollution and negative externalities</h2>
+<p id="econ-intro">A producer ignores harm to outsiders. Compare the unregulated market, the socially efficient outcome, and the quantity achieved by a pollution fee.</p>
+<div class="policy-layout">
+<div class="controls">
+<h3>Adjust the economy</h3>
+<div class="control"><label for="external" id="external-label">Marginal external cost: <output id="external-value" for="external">$20</output></label><input type="range" id="external" min="0" max="40" step="2" value="20"><div class="rangeend"><span>$0</span><span>$40 per unit</span></div></div>
+<div class="control"><label for="policy" id="policy-label">Pollution fee: <output id="policy-value" for="policy">$0</output></label><input type="range" id="policy" min="0" max="40" step="2" value="0"><div class="rangeend"><span>$0</span><span>$40 per unit</span></div></div>
+<p class="hint">For every run, demand is P = 100 − Q and private supply is P = 20 + Q. Marginal external costs or benefits are constant per unit.</p>
+<button type="button" class="primary" id="match">Apply the efficient policy</button>
+<button type="button" class="secondary" id="reset">Reset scenario</button>
+<div class="marker-guide" aria-labelledby="marker-guide-heading">
+<h3 id="marker-guide-heading">What do M, S, and P mean?</h3>
+<p class="hint">These letters label <strong>quantities</strong> on the graph, not additional supply or demand curves. Each dashed vertical guide points to a quantity on the horizontal axis.</p>
+<dl>
+<dt><span class="marker-code">M</span> = Unregulated market quantity</dt>
+<dd>How much is produced or purchased when private buyers and sellers ignore effects on outsiders, with no corrective fee or subsidy.</dd>
+<dt><span class="marker-code">S</span> = Socially efficient quantity</dt>
+<dd id="efficient-explainer">How much society would prefer when the harm from pollution is included.</dd>
+<dt><span class="marker-code">P</span> = Quantity with the selected policy</dt>
+<dd id="policy-explainer">The quantity resulting from the pollution fee set above. A $0 fee means no intervention.</dd>
+</dl>
+<p class="marker-note" id="marker-overlap">With a $0 fee, the P and M quantity markers overlap because the policy changes nothing.</p>
+</div>
+</div>
+<div>
+<figure><svg id="chart" class="plot" viewBox="0 0 750 450" role="img" aria-labelledby="chart-title chart-desc" xmlns="http://www.w3.org/2000/svg"><title id="chart-title">Supply, demand, and the social externality</title><desc id="chart-desc">The markers M, S and P label unregulated market, socially efficient and policy-adjusted quantities. Their descriptions are alongside the chart and numerical outcomes are below it.</desc></svg><figcaption class="legend" aria-label="Curve meanings"><span><i class="swatch" aria-hidden="true"></i>Private supply / cost</span><span><i class="swatch private" aria-hidden="true"></i>Private benefit / demand</span><span><i class="swatch social" aria-hidden="true"></i><span id="social-curve-label">Marginal social cost</span></span><span><i class="swatch policy" aria-hidden="true"></i><span id="policy-curve-label">Supply with fee (if fee above $0)</span></span></figcaption></figure>
+<div class="metrics" aria-label="Calculated market outcomes"><div class="metric"><strong>M — Market Q (unregulated)</strong><output id="q-market">40</output></div><div class="metric"><strong>S — Socially efficient Q</strong><output id="q-opt">30</output></div><div class="metric"><strong>P — Q with selected policy</strong><output id="q-policy">40</output></div><div class="metric"><strong>Remaining welfare loss</strong><output id="welfare-loss">$100</output></div></div>
+<div class="status" role="status" aria-live="polite" id="policy-status">Current policy leaves 10 units of overproduction.</div>
+</div>
+</div>
+<div class="challenge"><h3>Student challenge</h3><ol id="challenge-list"><li>Predict how the efficient quantity changes if external costs increase.</li><li>Choose the smallest fee that makes market quantity efficient.</li><li>Explain why the fee works in one sentence.</li></ol></div>
+<details><summary>Show the economic logic and formulas</summary><p id="formula-explanation">Social cost adds the external harm: MSC = MPC + MEC. With demand P = 100 − Q and private supply P = 20 + Q, the market quantity is Q = 40. An external cost e makes the efficient quantity 40 − e/2; a fee t makes the market quantity 40 − t/2. A fee matching e aligns the quantities. Here welfare loss is calculated from the lost total surplus with linear curves.</p></details>
+</section>
+<section class="panel" id="goods" role="tabpanel" aria-labelledby="tab-goods" tabindex="0" hidden>
+<h2>Two neighbors and a shared public good</h2><p>Each neighbor may contribute $4 to a shared improvement. Each contribution creates $3 worth of benefits for <strong>each</strong> neighbor. Everybody experiences the benefits, regardless of who paid.</p>
+<div class="decision-grid">
+<fieldset><legend>Neighbor A chooses</legend><label><input type="radio" name="a" value="contribute" checked>Contribute $4</label><label><input type="radio" name="a" value="free">Free ride</label></fieldset>
+<fieldset><legend>Neighbor B chooses</legend><label><input type="radio" name="b" value="contribute" checked>Contribute $4</label><label><input type="radio" name="b" value="free">Free ride</label></fieldset>
+</div>
+<table class="payoff"><caption>Net benefit to each neighbor, shown as (A, B)</caption><thead><tr><th scope="col">A’s decision</th><th scope="col">B contributes</th><th scope="col">B free rides</th></tr></thead><tbody><tr><th scope="row">A contributes</th><td data-a="contribute" data-b="contribute">(+2, +2)</td><td data-a="contribute" data-b="free">(−1, +3)</td></tr><tr><th scope="row">A free rides</th><td data-a="free" data-b="contribute">(+3, −1)</td><td data-a="free" data-b="free">(0, 0)</td></tr></tbody></table>
+<div class="metrics"><div class="metric"><strong>A's net benefit</strong><output id="net-a">$2</output></div><div class="metric"><strong>B's net benefit</strong><output id="net-b">$2</output></div><div class="metric"><strong>Total benefits created</strong><output id="gross">$12</output></div><div class="metric"><strong>Total contribution cost</strong><output id="cost">$8</output></div></div>
+<div class="status" role="status" aria-live="polite" id="goods-status">Both contribute; each gains $2.</div>
+<div class="challenge"><h3>Try the free-rider test</h3><ol><li>Keep B contributing. What happens to A's payoff if A stops contributing?</li><li>Now set B to free ride. Does A personally benefit from contributing?</li><li>Which choice is individually best, and which outcome creates greater total net benefit?</li></ol></div>
+<details class="details"><summary>Reveal why this resembles the prisoner’s dilemma</summary><p>Either neighbor gets a better individual payoff by free riding, regardless of what the other does. Thus both free ride (0, 0) even though both contributing (+2, +2) would leave both better off. Coordinated provision or tax-funded contributions can change incentives.</p></details>
+</section>
+</main>
+<footer>Illustrative, linear classroom models created for ECO 201 using the concepts in OpenStax <em>Principles of Microeconomics 3e</em>, Chapters 12–13 (Rice University, CC BY-NC-SA 4.0). No external services, logins, or tracking; works offline. Graphs use direct text readouts and line styles as well as color.</footer>
+<script>
+(function(){'use strict';
+const $=id=>document.getElementById(id);const negTab=$('tab-negative'),posTab=$('tab-positive'),goodTab=$('tab-goods');let mode='negative';const ext=$('external'),policy=$('policy');
+function el(tag,attrs={},text=''){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text)e.textContent=text;return e;}
+function fmt(x){return Number.isInteger(x)?x.toFixed(0):x.toFixed(1);}
+function money(x){return (x<0?'−$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US');}
+function labelText(x){return String(x);}
+function setMode(next){mode=next;for(const [key,tab] of [['negative',negTab],['positive',posTab],['goods',goodTab]]){const active=key===next;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;}const isGoods=next==='goods';$('economics').hidden=isGoods;$('goods').hidden=!isGoods;if(isGoods){goodTab.setAttribute('aria-controls','goods');updateGoods();return;}const isNeg=next==='negative';$('economics').setAttribute('aria-labelledby',isNeg?'tab-negative':'tab-positive');$('econ-title').textContent=isNeg?'Pollution and negative externalities':'Spillover benefits and positive externalities';$('econ-intro').textContent=isNeg?'A producer ignores harm to outsiders. Compare the unregulated market, the socially efficient outcome, and the quantity achieved by a pollution fee.':'Some actions benefit people beyond the buyer. Compare the unregulated market, socially efficient outcome, and quantity achieved by a subsidy.';$('external-label').firstChild.textContent=isNeg?'Marginal external cost: ':'Marginal external benefit: ';$('policy-label').firstChild.textContent=isNeg?'Pollution fee: ':'Per-unit subsidy: ';$('challenge-list').innerHTML=isNeg?'<li>Predict how the efficient quantity changes if external costs increase.</li><li>Choose the smallest fee that makes market quantity efficient.</li><li>Explain why the fee works in one sentence.</li>':'<li>Predict how the efficient quantity changes if external benefits increase.</li><li>Choose the smallest subsidy that makes market quantity efficient.</li><li>Explain why the subsidy works in one sentence.</li>';$('social-curve-label').textContent=isNeg?'Marginal social cost':'Marginal social benefit';$('policy-curve-label').textContent=isNeg?'Supply with fee (if fee above $0)':'Demand with subsidy (if subsidy above $0)';$('efficient-explainer').textContent=isNeg?'The output that accounts for the extra harm pollution creates for others.':'The output that accounts for the extra benefits received by people outside the purchase.';$('policy-explainer').textContent=isNeg?'The output with the pollution fee selected above; a $0 fee leaves the market unchanged.':'The output with the per-unit subsidy selected above; a $0 subsidy leaves the market unchanged.';$('formula-explanation').textContent=isNeg?'MSC = MPC + marginal external cost. Market Q = 40; efficient Q = 40 − (external cost)/2; fee-adjusted Q = 40 − (fee)/2. A fee equal to the marginal external cost aligns the two quantities.':'MSB = MPB + marginal external benefit. Market Q = 40; efficient Q = 40 + (external benefit)/2; subsidized Q = 40 + (subsidy)/2. A per-unit subsidy equal to marginal external benefit aligns the two quantities.';updateEconomic();}
+function drawChart(h,p,q0,qs,qp){const svg=$('chart');while(svg.lastChild)svg.removeChild(svg.lastChild);const title=el('title',{id:'chart-title'},mode==='negative'?'Negative externality market diagram':'Positive externality market diagram');svg.appendChild(title);svg.appendChild(el('desc',{id:'chart-desc'},'Horizontal axis quantity 0 to 70, vertical axis price 0 to 160. M, unregulated market quantity '+q0+'; S, socially efficient quantity '+fmt(qs)+'; P, quantity with selected policy '+fmt(qp)+'. Overlapping tags mean equal quantities. '+(mode==='negative'?'Social supply is above private supply.':'Social benefit is above private benefit.')));
+ const X=q=>70+q*9.1,Y=pr=>403-pr*2.19,line=(x1,y1,x2,y2,cls)=>svg.appendChild(el('line',{x1,y1,x2,y2,class:cls}));
+ for(let q=0;q<=70;q+=10){line(X(q),51,X(q),403,'grid');svg.appendChild(el('text',{x:X(q),y:424,'font-size':14,'text-anchor':'middle'},labelText(q)));}
+ for(let pr=0;pr<=160;pr+=20){line(70,Y(pr),706,Y(pr),'grid');svg.appendChild(el('text',{x:51,y:Y(pr)+5,'font-size':14,'text-anchor':'end'},labelText(pr)));}
+ line(70,51,70,403,'axis');line(70,403,706,403,'axis');svg.appendChild(el('text',{x:389,y:447,'text-anchor':'middle','font-size':17,'font-weight':'bold'},'Quantity (Q)'));svg.appendChild(el('text',{x:23,y:231,transform:'rotate(-90 23 231)','text-anchor':'middle','font-size':17,'font-weight':'bold'},'Price / cost ($)'));
+ const curve=(f,cls)=>{let d='';for(let q=0;q<=70;q++){d+=(q?' L':'M')+X(q).toFixed(2)+' '+Y(f(q)).toFixed(2);}svg.appendChild(el('path',{d,class:cls}));};
+ curve(q=>20+q,'supply');curve(q=>100-q,'private');if(mode==='negative'){curve(q=>20+q+h,'social');if(p>0)curve(q=>20+q+p,'tax');}else{curve(q=>100-q+h,'social');if(p>0)curve(q=>100-q+p,'tax');}
+ // Group identical quantities so coinciding outcomes receive one readable label (e.g., M/P).
+ const markerData=[{q:q0,code:'M',fill:'#1d617a'},{q:qs,code:'S',fill:'#a61c33'},{q:qp,code:'P',fill:'#3d4349'}];
+ const groups=[];
+ for(const marker of markerData){const same=groups.find(g=>Math.abs(g.q-marker.q)<0.0001);if(same){same.codes.push(marker.code);}else{groups.push({q:marker.q,codes:[marker.code]});}}
+ groups.sort((a,b)=>a.q-b.q);
+ // Place tags on separate rows when nearby quantities would cause text to overlap.
+ const occupied=[[],[],[]];
+ for(const group of groups){const text=group.codes.join('/');const width=Math.max(32,17+text.length*12);const x=X(group.q);let row=0;
+  for(;row<2;row++){if(occupied[row].every(o=>Math.abs(o.x-x)>(o.width+width)/2+5))break;}
+  const tagY=61+row*31;occupied[row].push({x,width});
+  line(x,tagY+27,x,403,'mark');
+  group.tag={text,width,x,y:tagY};
+ }
+ for(const marker of markerData){const y=mode==='negative'?Y(20+marker.q+(marker.code==='S'?h:marker.code==='P'?p:0)):Y(20+marker.q);
+  svg.appendChild(el('circle',{cx:X(marker.q),cy:y,r:6,fill:marker.fill,class:'point'}));
+ }
+ for(const group of groups){const {text,width,x,y}=group.tag;
+  svg.appendChild(el('rect',{x:x-width/2,y,width,height:25,rx:5,ry:5,class:'marker-tag'}));
+  svg.appendChild(el('text',{x,y:y+18,'text-anchor':'middle','font-size':15,class:'marker-tag-label'},text));
+ }
+ svg.appendChild(el('text',{x:75,y:30,'font-size':16,'font-weight':'bold'},'Dashed guides mark quantities M, S, and P'));
+}
+function updateEconomic(){const h=Number(ext.value),p=Number(policy.value),q0=40,qs=mode==='negative'?40-h/2:40+h/2,qp=mode==='negative'?40-p/2:40+p/2;const loss=(qp-qs)**2;$('external-value').textContent=money(h);$('policy-value').textContent=money(p);$('q-market').textContent=fmt(q0);$('q-opt').textContent=fmt(qs);$('q-policy').textContent=fmt(qp);$('welfare-loss').textContent=money(loss);const d=qp-qs;let m;if(Math.abs(d)<0.0001)m='Efficient quantity achieved. The policy equals the marginal external effect.';else if(mode==='negative')m=d>0?'Current policy leaves '+fmt(d)+' units of overproduction.':'The policy overshoots: '+fmt(-d)+' fewer units than socially efficient.';else m=d<0?'Current policy leaves '+fmt(-d)+' units of underproduction.':'The subsidy overshoots by '+fmt(d)+' units.';$('policy-status').textContent=m;
+ const equals=(a,b)=>Math.abs(a-b)<0.0001;
+ const policyName=mode==='negative'?'pollution fee':'subsidy';
+ let explanation;
+ if(equals(q0,qs)&&equals(q0,qp))explanation='M, S, and P overlap: the external effect and the selected '+policyName+' are both $0.';
+ else if(equals(qp,q0))explanation='M and P overlap: the selected '+policyName+' is $0, so the policy changes no quantities.';
+ else if(equals(qp,qs))explanation='S and P overlap: the selected '+policyName+' exactly corrects the external effect.';
+ else if(equals(q0,qs))explanation='M and S overlap: there is no external effect, so the unregulated market is already efficient.';
+ else explanation='M, S, and P identify three different quantities. Compare their positions on the horizontal axis.';
+ $('marker-overlap').textContent=explanation;
+ drawChart(h,p,q0,qs,qp);}
+function updateGoods(){const a=document.querySelector('input[name=a]:checked').value,b=document.querySelector('input[name=b]:checked').value;const n=(a==='contribute'?1:0)+(b==='contribute'?1:0),va=3*n-(a==='contribute'?4:0),vb=3*n-(b==='contribute'?4:0);$('net-a').textContent=money(va);$('net-b').textContent=money(vb);$('gross').textContent=money(6*n);$('cost').textContent=money(4*n);for(const td of document.querySelectorAll('.payoff td'))td.classList.toggle('active',td.dataset.a===a&&td.dataset.b===b);$('goods-status').textContent='A earns '+money(va)+'; B earns '+money(vb)+'. Total net benefit is '+money(va+vb)+'. '+(n===0?'The community improvement receives no contributions.':n===2?'Both contribute and both benefit.':'One contributes while the other free rides.');}
+for(const btn of [negTab,posTab,goodTab])btn.addEventListener('click',()=>setMode(btn===negTab?'negative':btn===posTab?'positive':'goods'));
+[negTab,posTab,goodTab].forEach((btn,i,arr)=>btn.addEventListener('keydown',e=>{const inc=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(inc){e.preventDefault();const next=arr[(i+inc+arr.length)%arr.length];next.focus();next.click();}}));
+ext.addEventListener('input',updateEconomic);policy.addEventListener('input',updateEconomic);$('match').addEventListener('click',()=>{policy.value=ext.value;updateEconomic();});$('reset').addEventListener('click',()=>{ext.value='20';policy.value='0';updateEconomic();});document.querySelectorAll('input[name=a],input[name=b]').forEach(c=>c.addEventListener('change',updateGoods));setMode('negative');updateGoods();
+})();
+</script>
+</body></html>

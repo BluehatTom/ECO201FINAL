@@ -1,0 +1,31 @@
+/* ECO 201 Miami theme, Fall 2026. Source: https://miamioh.edu/brand/style/ and https://miamioh.edu/brand/style/typography.html. Keep chart series colors and instructional state distinct. */
+:root{color-scheme:light;--eco-red:#C41230;--eco-accent:#AD102A;--eco-white:#FFFFFF;--eco-warm:#FAF9F7;--eco-tan:#EDECE2;--eco-ink:#000000;--eco-muted:#666666;--eco-slate:#3E5468;--eco-border:#CCC9B8;--eco-font:"Proxima Nova",Arial,Helvetica,sans-serif}
+html{color-scheme:light}
+body{font-family:var(--eco-font)!important;background:var(--eco-warm)!important}
+button,input,select,textarea{font-family:var(--eco-font)!important}
+h1,h2,h3,h4{font-family:var(--eco-font)!important}
+a{ text-underline-offset:.16em }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--eco-slate)!important;outline-offset:3px!important;box-shadow:0 0 0 2px #fff!important}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--eco-red)}
+.eco201-masthead{box-sizing:border-box;background:var(--eco-red)!important;color:#fff!important;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.55rem 1.25rem;margin:0!important;padding:.7rem clamp(1rem,3vw,2rem)!important;border:0;font-family:var(--eco-font)!important;line-height:1.35;min-width:0;max-width:none!important}
+.eco201-masthead .eco201-institution{font-size:1.04rem;font-weight:700;display:block;color:#fff!important}
+.eco201-masthead .eco201-context{font-size:.875rem;display:block;color:#fff!important}
+.eco201-masthead a{font-size:.95rem;font-weight:700;color:#fff!important;text-decoration:underline!important;text-underline-offset:.18em;padding:.25rem .1rem;white-space:normal}
+.eco201-masthead a:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 0 2px #000!important}
+.eco201-page-title{font-size:clamp(1.45rem,3vw,2rem)!important;line-height:1.2!important;color:#000!important;background:#fff!important;margin:0!important;padding:1rem clamp(1rem,3vw,2rem)!important;border-bottom:2px solid var(--eco-red)}
+.eco201-skip{position:absolute;left:1rem;top:0;transform:translateY(-200%);z-index:10000;background:#fff;color:#000;padding:.8rem;font-weight:700}
+.eco201-skip:focus{transform:none}
+header[data-eco201-original-header]{background:#fff!important;color:#000!important;border-top:0!important;border-bottom:2px solid var(--eco-red)!important;box-shadow:none!important}
+header[data-eco201-original-header] :is(h1,h2,p,.dek,.subtitle,.brand,.course-id,.course,.crumb,.eyebrow,.chapter-tag){color:#000!important}
+header[data-eco201-original-header] :is(a,.eyebrow){color:var(--eco-accent)!important}
+header[data-eco201-original-header] :is(.chapter-tag,.hero-note){color:var(--eco-ink)!important;background:#fff!important;border-color:var(--eco-border)!important}
+header[data-eco201-original-header] .brand{display:none!important}
+header[data-eco201-original-header] .brand+.crumb,header[data-eco201-original-header] .brand+.course{margin-top:0!important}
+@media(max-width:480px){.eco201-masthead{padding:.65rem 1rem!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.eco201-masthead{background:white!important;color:black!important;border-bottom:2px solid #000!important}.eco201-masthead *{color:black!important}.eco201-masthead a{display:none!important}}
+:root{--red:#C41230;--red-d:#AD102A;--red-dark:#AD102A;--redDark:#AD102A;--miami:#C41230;--miami-dark:#AD102A;--accent:#C41230;--viz-accent:#C41230;--viz-accent-bg:#EDECE2;--ink:#000000;--text:#000000;--muted:#666666;--viz-text:#000000;--viz-muted:#666666;--bg:#FAF9F7;--paper:#FFFFFF;--surface:#FFFFFF;--card:#FFFFFF;--viz-card:#FFFFFF;--viz-panel:#FAF9F7;--white:#FFFFFF;--line:#CCC9B8;--border:#CCC9B8;--edge:#CCC9B8;--viz-border:#CCC9B8;--focus:#3E5468;--ring:#EFDB72;--radius:8px}
+.card,.panel,.guide,.hub-card,.tool-card{border-radius:8px!important;box-shadow:none!important}
+button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
+button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}

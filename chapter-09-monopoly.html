@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#C41230"><meta name="description" content="Change quantity, trace MR and MC, and compare profit-maximizing and efficient outcomes."><title>Monopoly Pricing &amp; Deadweight Loss | ECO 201 Interactive Lab</title><style>:root{color-scheme:light;--red:#C41230;--red-d:#9B1027;--ink:#18212b;--muted:#53616f;--surface:#fff;--paper:#faf9f6;--tint:#f3f5f7;--line:#d9dfe4;--good:#135c3b;--bad:#a11c2d;--blue:#174d75;--gold:#91620e;--radius:16px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.48}a{color:var(--red-d);text-underline-offset:3px}button,input,select{font:inherit}button,select,input[type=range]{cursor:pointer}button{border-radius:10px;border:1px solid var(--line);background:white;color:var(--ink);padding:.65rem .9rem;font-weight:700}button:hover{background:#f6f1f2}button:disabled{cursor:not-allowed;opacity:.55}button.primary{background:var(--red);color:white;border-color:var(--red)}button.primary:hover{background:var(--red-d)}button.secondary{background:#e7edf3;border-color:#d5e0e8}button.light{background:transparent;color:white;border-color:rgba(255,255,255,.6)}:focus-visible{outline:3px solid #ef9a30!important;outline-offset:3px}input[type=range]{width:100%;accent-color:var(--red);height:26px}select{width:100%;border:1px solid #8899a9;border-radius:9px;padding:.65rem;background:white;color:var(--ink)}.skip{position:absolute;top:-100px;left:12px;background:white;padding:12px;z-index:99}.skip:focus{top:10px}.header{background:#1c2530;color:#fff;border-top:7px solid var(--red)}.header-inner{max-width:1200px;margin:auto;padding:25px 26px 27px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.brand{font-size:.79rem;letter-spacing:.17em;text-transform:uppercase;font-weight:850;color:white}.brand span{color:#f6b5bc}.crumb{font-size:.83rem;margin-top:7px;color:#dae1e6}.crumb a{color:#fff}.header h1{font-size:clamp(1.7rem,3.5vw,2.55rem);line-height:1.12;letter-spacing:-.028em;margin:13px 0 8px;max-width:760px}.dek{color:#e3e8ed;max-width:800px;margin:0;font-size:1.03rem}.chapter-tag{border:1px solid #bcc4cc;border-radius:30px;padding:7px 12px;color:#fff;font-weight:800;font-size:.83rem;white-space:nowrap;margin-top:2px}.shell{max-width:1200px;margin:auto;padding:22px 26px 70px}.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}.mode-nav{display:inline-flex;border:1px solid var(--line);background:#fff;border-radius:13px;padding:5px;gap:4px;max-width:100%}.mode-nav button{border:0;padding:10px 15px;border-radius:9px;background:transparent;font-weight:800;white-space:nowrap}.mode-nav button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 2px 6px #0002}.pill-note{color:var(--muted);font-size:.81rem;font-weight:700}.workspace{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(305px,1fr);align-items:start;gap:20px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 8px #18212b08;padding:22px}.panel h2{font-size:1.16rem;letter-spacing:-.01em;margin:0 0 7px}.panel h3{font-size:1rem;margin:20px 0 8px}.panel p{margin:7px 0 12px}.hint{color:var(--muted);font-size:.91rem}.eyebrow{font-size:.71rem;letter-spacing:.13em;text-transform:uppercase;font-weight:900;color:var(--red);margin:0 0 9px}.controls{display:grid;gap:16px}.ctrl label{display:flex;justify-content:space-between;gap:15px;font-weight:750;margin-bottom:3px}.ctrl output{font-weight:900;color:var(--red-d);font-variant-numeric:tabular-nums}.ctrl small{display:block;color:var(--muted);line-height:1.36}.choice-label{font-weight:750;display:block;margin:3px 0 7px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.metric{border:1px solid var(--line);background:#f9fafb;border-radius:12px;padding:13px 12px;min-width:0}.metric b{display:block;font-size:1.27rem;font-variant-numeric:tabular-nums;letter-spacing:-.018em;overflow-wrap:anywhere}.metric small{display:block;margin-top:4px;color:var(--muted);font-size:.77rem;font-weight:680}.metric.positive b{color:var(--good)}.metric.negative b{color:var(--bad)}.plot{border:1px solid var(--line);border-radius:14px;padding:6px;background:linear-gradient(#fff,#fafbfc)}.plot svg{display:block;width:100%;height:auto}.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px;font-size:.84rem;font-weight:700}.legend i{display:inline-block;width:23px;height:4px;vertical-align:middle;margin-right:6px;border-radius:9px}.insight{background:#f4f7fa;border-left:4px solid var(--blue);padding:12px 14px;border-radius:0 10px 10px 0;margin-top:14px}.insight strong{display:block;margin-bottom:3px}.insight p{margin:0;font-size:.91rem}.exercise{border:1px solid #d7dfe6;background:#f8fafc;border-radius:13px;padding:16px;margin-top:10px}.exercise h3{margin:0 0 8px}.exercise legend{font-weight:800;padding:0 0 8px}.exercise fieldset{border:0;margin:0;padding:0}.answer{display:flex;gap:9px;align-items:flex-start;padding:7px 0}.answer input{margin-top:5px;accent-color:var(--red)}.feedback{border-radius:9px;padding:10px 12px;margin-top:10px;font-weight:600;font-size:.9rem;background:#edf1f5;color:#1d374d}.feedback.good{background:#e6f4ec;color:#114e30}.feedback.bad{background:#fcebef;color:#8f142b}.feedback:empty{padding:0;margin:0;border:0;background:transparent}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:13px}.status{font-size:.84rem;font-weight:750;color:var(--muted)}.callout{border-radius:13px;background:#fff5f5;border:1px solid #e8c3cb;padding:13px 15px;margin-top:14px;font-size:.91rem}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f2f4f6;border:1px solid #e1e5e8;border-radius:7px;padding:8px 10px;font-size:.88rem;overflow-wrap:anywhere;margin:9px 0}.steps{padding-left:21px;margin:10px 0}.steps li{margin-bottom:8px}.mode-panel[hidden]{display:none!important}.foot{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;color:var(--muted);font-size:.85rem}.foot p{margin:6px 0}.small-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}.small-table th,.small-table td{border-bottom:1px solid var(--line);padding:8px;text-align:left}.small-table th{color:#465462}.key{color:var(--red-d);font-weight:850}.badge-mini{display:inline-block;background:#f4e8eb;color:#812133;border-radius:30px;font-size:.7rem;font-weight:900;letter-spacing:.04em;padding:4px 9px}.muted{color:var(--muted)}.two-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.matrix{width:100%;border-collapse:separate;border-spacing:6px;font-size:.92rem}.matrix td,.matrix th{text-align:center;padding:13px 8px;border-radius:10px}.matrix th{font-size:.81rem;color:#435363}.matrix td{border:1px solid #cdd7df;background:#f6f8fa}.matrix td.selected{outline:3px solid var(--red);outline-offset:-1px;background:#fff3f4}.matrix td.nash{background:#e9f5ee;border-color:#9bc2aa}.matrix .payA{font-weight:900;color:#173c59}.matrix .payB{font-weight:900;color:#8a2032}.round-history{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:11px 0}.round-history li{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fbfcfd;font-size:.83rem}.share-row{display:grid;grid-template-columns:72px 1fr 56px;gap:10px;align-items:center;font-size:.85rem;margin:8px 0}.share-track{background:#e8edf1;border-radius:6px;overflow:hidden;height:20px}.share-fill{height:100%;background:var(--blue);transition:width .2s}.share-fill.after{background:var(--red)}.share-row strong{text-align:right;font-variant-numeric:tabular-nums}.guide-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:21px 0}.guide{padding:17px;border:1px solid var(--line);border-radius:14px;background:#fff}.guide h2{font-size:1.03rem}.guide p{font-size:.88rem;color:var(--muted);margin-bottom:0}.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.hub-card{display:flex;flex-direction:column;gap:12px;padding:21px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink);transition:transform .1s,border-color .1s;min-height:224px}.hub-card:hover{border-color:var(--red);transform:translateY(-2px)}.hub-card h3{font-size:1.25rem;margin:0;line-height:1.2}.hub-card p{margin:0;color:var(--muted);flex:1}.hub-card .go{color:var(--red-d);font-weight:850}.hub-label{font-size:.73rem;letter-spacing:.09em;text-transform:uppercase;color:#616e7b;font-weight:900}.section-heading{font-size:1.22rem;margin:30px 0 14px}.checklist{padding-left:20px}.checklist li{margin:7px 0}.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:850px){.workspace{grid-template-columns:1fr}.header-inner{flex-wrap:wrap}.metrics{grid-template-columns:repeat(2,1fr)}.guide-cards{grid-template-columns:1fr}.hub-grid{grid-template-columns:1fr}}@media(max-width:480px){.shell{padding:14px 12px 50px}.header-inner{padding:22px 16px}.panel{padding:15px}.mode-nav{width:100%}.mode-nav button{flex:1;font-size:.84rem;padding:9px 6px}.two-up{grid-template-columns:1fr}.metric b{font-size:1.12rem}.matrix td{padding:9px 3px}.matrix{font-size:.83rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}@media print{.header{color:black;background:white}.header .dek,.header .crumb{color:#333}.bar,.controls,.actions{display:none!important}.workspace{display:block}.panel{box-shadow:none;break-inside:avoid;margin:10px 0}body{background:white}.foot{font-size:.75rem}}
+
+/* Accessibility-first chart system: never rely on hue to identify data. */
+.legend{margin-top:14px;display:flex;align-items:stretch;flex-wrap:wrap;gap:8px}
+.legend-item{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #cbd4dc;border-radius:9px;background:#fff;min-width:0;color:var(--ink)}
+.legend-item strong{font-size:.81rem;line-height:1.17;display:block}
+.legend-item small{color:#44515e;font-size:.72rem;line-height:1.26;display:block;margin-top:2px;font-weight:600}
+.legend-key{width:53px;height:23px;flex:none;overflow:visible}
+.guide-symbol{display:flex;align-items:center;justify-content:center;border:2px dashed #334251;color:#263542;font-weight:900;width:46px;height:23px;font-size:22px}
+.legend-hatch,.legend-fill,.legend-striped{display:inline-block;width:44px;height:18px;border:2px solid #283744;flex:none}
+.legend-hatch{background:repeating-linear-gradient(45deg,#fff 0 5px,#8c2539 5px 8px)}
+.legend-fill{background:#245b82}
+.legend-striped{background:repeating-linear-gradient(45deg,#fff 0 5px,#7f253a 5px 9px)}
+.chart-access{margin-top:12px;padding:11px 13px;background:#f4f7fa;border:1px solid #cbd6df;border-radius:11px}
+.chart-summary{font-weight:650;color:#273947;margin:2px 0 7px!important;font-size:.92rem;line-height:1.48}
+.chart-data{background:#fff;border:1px solid #becbd5;border-radius:9px;overflow:hidden;margin-top:9px}
+.chart-data summary{cursor:pointer;list-style:revert;padding:11px 13px;font-weight:800;color:#233c51;background:#f4f7fb}
+.chart-data summary:hover{background:#e8eef3}
+.chart-data[open] summary{border-bottom:1px solid #cbd6df}
+.chart-data .table-scroll{overflow-x:auto;max-width:100%;padding:6px 9px 9px}
+.chart-data table{font-size:.85rem;min-width:470px}
+.chart-data table caption{caption-side:top;text-align:left;color:#435260;padding:10px 5px;font-size:.85rem;line-height:1.5}
+.chart-data th{background:#f7f9fb;font-weight:800;white-space:normal}
+.chart-data td{font-variant-numeric:tabular-nums}
+.plot{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.plot svg{min-width:0}
+.plot svg text{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.matrix td.selected{outline:3px solid #273b4d;outline-offset:-3px;background:#fff6e3}
+.matrix td.nash{border:2px dashed #1e6147;background:#f2f7f3}
+.matrix .cell-note{display:block;margin-top:5px;font-size:.73rem;font-weight:850;color:#1a3449}
+.matrix .cell-note.nash-note{color:#154c36}
+.share-row{grid-template-columns:minmax(95px,1fr) minmax(90px,2fr) 52px;gap:8px}
+.share-row .share-name{overflow-wrap:anywhere;font-weight:700;color:#223541}
+.share-row .share-name.merged-name::before{content:'Merged: ';font-weight:950}
+.share-track{height:22px;border-radius:4px;border:1px solid #566775;background:#f8f9fa}
+.share-fill{min-width:0;height:100%;background:#264f70;border-right:2px solid #122c40;transition:width .2s}
+.share-fill.after{background:repeating-linear-gradient(45deg,#fafafa 0 5px,#344b60 5px 10px)}
+.share-fill.merged{background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(28,28,28,.75) 5px 7px,transparent 7px 11px),repeating-linear-gradient(45deg,#fff 0 5px,#6b1c2e 5px 9px);border-right:3px double #1e2730}
+.diagram-cue{font-size:.86rem;color:#374b5b;margin:6px 0 11px}
+@media(max-width:680px){
+ .plot svg{width:715px;min-width:715px;max-width:none}
+ .legend-item{flex:1 1 225px}
+ .chart-access{padding:10px}
+ .share-row{grid-template-columns:minmax(92px,1fr) minmax(75px,1.6fr) 47px}
+}
+@media(forced-colors:active){
+ .legend-item,.chart-access,.chart-data,.share-track,.matrix td{border:2px solid CanvasText}
+ .plot svg,.legend-key,.legend-hatch,.legend-fill,.legend-striped,.share-fill{forced-color-adjust:none}
+ .matrix td.selected{outline:4px solid Highlight}
+}
+@media print{.chart-data:not([open]){display:block!important}.chart-data:not([open]) .table-scroll{display:block!important}.chart-data summary{display:none!important}}
+.workspace,.panel,.controls,.plot,.chart-access,.chart-data,.two-up,.table-scroll{min-width:0}
+@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}}
+.selected-policy{background:#fff0f3}
+.selected-policy th{border-left:4px solid #283745;padding-left:9px}
+.mode-nav{flex-wrap:wrap}
+.mode-nav button{min-width:0;white-space:normal;flex:1 1 auto}
+@media(forced-colors:active){.plot{forced-color-adjust:none;background:#fff!important;border-color:#111}}
+</style><style data-eco201-theme="miami">/* ECO 201 Miami theme, Fall 2026. Source: https://miamioh.edu/brand/style/ and https://miamioh.edu/brand/style/typography.html. Keep chart series colors and instructional state distinct. */
+:root{color-scheme:light;--eco-red:#C41230;--eco-accent:#AD102A;--eco-white:#FFFFFF;--eco-warm:#FAF9F7;--eco-tan:#EDECE2;--eco-ink:#000000;--eco-muted:#666666;--eco-slate:#3E5468;--eco-border:#CCC9B8;--eco-font:"Proxima Nova",Arial,Helvetica,sans-serif}
+html{color-scheme:light}
+body{font-family:var(--eco-font)!important;background:var(--eco-warm)!important}
+button,input,select,textarea{font-family:var(--eco-font)!important}
+h1,h2,h3,h4{font-family:var(--eco-font)!important}
+a{ text-underline-offset:.16em }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--eco-slate)!important;outline-offset:3px!important;box-shadow:0 0 0 2px #fff!important}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--eco-red)}
+.eco201-masthead{box-sizing:border-box;background:var(--eco-red)!important;color:#fff!important;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.55rem 1.25rem;margin:0!important;padding:.7rem clamp(1rem,3vw,2rem)!important;border:0;font-family:var(--eco-font)!important;line-height:1.35;min-width:0;max-width:none!important}
+.eco201-masthead .eco201-institution{font-size:1.04rem;font-weight:700;display:block;color:#fff!important}
+.eco201-masthead .eco201-context{font-size:.875rem;display:block;color:#fff!important}
+.eco201-masthead a{font-size:.95rem;font-weight:700;color:#fff!important;text-decoration:underline!important;text-underline-offset:.18em;padding:.25rem .1rem;white-space:normal}
+.eco201-masthead a:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 0 2px #000!important}
+.eco201-page-title{font-size:clamp(1.45rem,3vw,2rem)!important;line-height:1.2!important;color:#000!important;background:#fff!important;margin:0!important;padding:1rem clamp(1rem,3vw,2rem)!important;border-bottom:2px solid var(--eco-red)}
+.eco201-skip{position:absolute;left:1rem;top:0;transform:translateY(-200%);z-index:10000;background:#fff;color:#000;padding:.8rem;font-weight:700}
+.eco201-skip:focus{transform:none}
+header[data-eco201-original-header]{background:#fff!important;color:#000!important;border-top:0!important;border-bottom:2px solid var(--eco-red)!important;box-shadow:none!important}
+header[data-eco201-original-header] :is(h1,h2,p,.dek,.subtitle,.brand,.course-id,.course,.crumb,.eyebrow,.chapter-tag){color:#000!important}
+header[data-eco201-original-header] :is(a,.eyebrow){color:var(--eco-accent)!important}
+header[data-eco201-original-header] :is(.chapter-tag,.hero-note){color:var(--eco-ink)!important;background:#fff!important;border-color:var(--eco-border)!important}
+header[data-eco201-original-header] .brand{display:none!important}
+header[data-eco201-original-header] .brand+.crumb,header[data-eco201-original-header] .brand+.course{margin-top:0!important}
+@media(max-width:480px){.eco201-masthead{padding:.65rem 1rem!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.eco201-masthead{background:white!important;color:black!important;border-bottom:2px solid #000!important}.eco201-masthead *{color:black!important}.eco201-masthead a{display:none!important}}
+:root{--red:#C41230;--red-d:#AD102A;--red-dark:#AD102A;--redDark:#AD102A;--miami:#C41230;--miami-dark:#AD102A;--accent:#C41230;--viz-accent:#C41230;--viz-accent-bg:#EDECE2;--ink:#000000;--text:#000000;--muted:#666666;--viz-text:#000000;--viz-muted:#666666;--bg:#FAF9F7;--paper:#FFFFFF;--surface:#FFFFFF;--card:#FFFFFF;--viz-card:#FFFFFF;--viz-panel:#FAF9F7;--white:#FFFFFF;--line:#CCC9B8;--border:#CCC9B8;--edge:#CCC9B8;--viz-border:#CCC9B8;--focus:#3E5468;--ring:#EFDB72;--radius:8px}
+.card,.panel,.guide,.hub-card,.tool-card{border-radius:8px!important;box-shadow:none!important}
+button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
+button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+</style></head><body>
+<a class="skip" href="#main">Skip to the interactive activity</a>
+<div class="eco201-masthead"><div><span class="eco201-institution">Miami University</span><span class="eco201-context">Department of Commerce &nbsp;·&nbsp; ECO 201 &nbsp;·&nbsp; Chapter 9</span></div><a href="index.html">All learning labs</a></div>
+
+<header class="header" data-eco201-original-header><div class="header-inner"><div><div class="brand">Miami University <span>·</span> Department of Commerce</div><div class="crumb"><a href="index.html">← Miami Polytechnic Economics Interactive Lab</a> / Chapter 9</div><h1>Monopoly Pricing &amp; Deadweight Loss</h1><p class="dek">Change quantity, trace MR and MC, and compare profit-maximizing and efficient outcomes.</p></div><div class="chapter-tag">ECO 201 · CH 9</div></div></header>
+<main id="main" class="shell"><div class="bar"><div class="mode-nav" role="group" aria-label="Learning mode"><button type="button" aria-pressed="true" data-mode="explore">01 · Explore</button><button type="button" aria-pressed="false" data-mode="challenge">02 · Challenge</button><button type="button" aria-pressed="false" data-mode="explain">03 · Explain</button></div><span class="pill-note" id="current-mode-label">Explore mode</span></div>
+<div class="workspace">
+ <section class="panel" aria-labelledby="diagram-title">
+  <p class="eyebrow">A monopolist chooses quantity — the demand curve determines price</p>
+  <h2 id="diagram-title">The monopoly decision</h2>
+  <p class="hint">Move quantity and observe how price, profit, and deadweight loss change. The diagonally striped triangle represents deadweight loss; curves use different line patterns and point shapes.</p>
+  <div class="plot" id="chart" role="region" aria-label="Economic chart. Use arrow keys to scroll horizontally on smaller screens." tabindex="0"></div>
+  <div class="legend" aria-label="Meaning of graph line patterns, markers, and areas"><span class="legend-item"><svg class="legend-key" viewBox="0 0 53 23" aria-hidden="true"><path d="M 3 11 H 50" stroke="#245b82" stroke-width="3.5" stroke-linecap="round" /><circle cx="27" cy="11" r="5.3" fill="white" stroke="#245b82" stroke-width="2.4"/></svg><span><strong>Demand (D)</strong><small>solid line; circle markers</small></span></span><span class="legend-item"><svg class="legend-key" viewBox="0 0 53 23" aria-hidden="true"><path d="M 3 11 H 50" stroke="#a52235" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="13 6"/><path d="M 27 5 L 33 11 L 27 17 L 21 11 Z" fill="white" stroke="#a52235" stroke-width="2.4"/></svg><span><strong>Marginal revenue (MR)</strong><small>long-dashed line; diamond markers</small></span></span><span class="legend-item"><svg class="legend-key" viewBox="0 0 53 23" aria-hidden="true"><path d="M 3 11 H 50" stroke="#145c43" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 7"/><rect x="21.5" y="5.5" width="11" height="11" fill="white" stroke="#145c43" stroke-width="2.4"/></svg><span><strong>Marginal cost (MC)</strong><small>dotted line; square markers</small></span></span><span class="legend-item"><svg class="legend-key" viewBox="0 0 53 23" aria-hidden="true"><path d="M 3 11 H 50" stroke="#855909" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="13 5 3 5"/><path d="M 27 5 L 33 17 L 21 17 Z" fill="white" stroke="#855909" stroke-width="2.4"/></svg><span><strong>Average total cost (ATC)</strong><small>dash-dot line; triangle markers</small></span></span><span class="legend-item"><span class="guide-symbol" aria-hidden="true">×</span><span><strong>Profit-maximizing output</strong><small>X marks MR = MC</small></span></span><span class="legend-item"><span class="guide-symbol" aria-hidden="true">○</span><span><strong>Selected outcome</strong><small>open circle and dashed guides</small></span></span><span class="legend-item"><span class="guide-symbol" aria-hidden="true">□</span><span><strong>Efficient outcome</strong><small>square marker; separate quantity guide</small></span></span><span class="legend-item"><span class="legend-hatch" aria-hidden="true"></span><span><strong>Deadweight loss (DWL)</strong><small>diagonal-striped area</small></span></span></div><div class="chart-access"><p id="chart-summary" class="chart-summary">The graph is also explained through line patterns, shape markers, and the table below.</p><details class="chart-data"><summary>View chart data as a table</summary><div class="table-scroll"><table class="small-table"><caption>Compare curve values at your chosen quantity, at the profit-maximizing quantity, and at the efficient quantity.</caption><thead><tr><th scope="col">Decision</th><th scope="col">Q</th><th scope="col">Demand price</th><th scope="col">MR</th><th scope="col">MC</th><th scope="col">ATC</th></tr></thead><tbody id="chart-data-rows"></tbody></table></div></details></div>
+  <div class="metrics" id="metrics" aria-label="Current decision metrics"></div>
+  <h3>Compare three production decisions</h3>
+  <div style="overflow-x:auto"><table class="small-table"><thead><tr><th scope="col">Decision</th><th scope="col">Quantity</th><th scope="col">Price</th><th scope="col">Profit</th><th scope="col">DWL</th></tr></thead><tbody id="comparison"></tbody></table></div>
+  <div class="insight" aria-live="polite"><strong id="insight-title">Watch the tradeoff</strong><p id="insight-text">Find a quantity that balances marginal revenue and marginal cost.</p></div>
+ </section>
+ <div class="controls">
+  <section class="panel" aria-labelledby="controls-title">
+   <p class="eyebrow">Firm controls</p><h2 id="controls-title">Set the market conditions</h2>
+   <div class="controls">
+    <div class="ctrl"><label for="q">Production quantity <output id="q-val" for="q">16</output></label><input type="range" id="q" min="0" max="40" step="0.5" value="16"><small>Adjust the firm's output. The price consumers will pay comes from demand.</small></div>
+    <div class="ctrl"><label for="demand">Maximum willingness to pay <output id="demand-val" for="demand">$100</output></label><input type="range" id="demand" min="85" max="115" step="5" value="100"><small>Shift demand outward or inward (the demand intercept).</small></div>
+    <div class="ctrl"><label for="cost">Starting marginal cost <output id="cost-val" for="cost">$20</output></label><input type="range" id="cost" min="10" max="35" step="5" value="20"><small>Move the MC and ATC curves when production becomes more costly.</small></div>
+   </div><div class="actions"><button type="button" id="reset" class="secondary">Reset example</button></div>
+  </section>
+  <section class="panel mode-panel" data-mode-panel="explore"><p class="eyebrow">Explore</p><h2>Three experiments</h2><ol class="steps"><li>Set quantity to 8, then 16, then 26.5. Which decision produces the most profit?</li><li>Increase demand. What happens to the profit-maximizing quantity?</li><li>Increase marginal cost. How do output and price respond?</li></ol><p class="hint">Try to explain the results before switching to Explain.</p></section>
+  <section class="panel mode-panel" data-mode-panel="challenge" hidden><p class="eyebrow">Challenge</p><h2>Make the economic decision</h2><p class="hint">Complete each challenge using the controls above.</p><div id="task" class="exercise"></div><div class="actions"><button id="grade" type="button" class="primary">Check my decision</button><button id="next" type="button" hidden>Next challenge →</button><span class="status" id="progress">1 of 3</span></div><p class="feedback" id="task-feedback" role="status" aria-live="polite"></p></section>
+  <section class="panel mode-panel" data-mode-panel="explain" hidden><p class="eyebrow">Explain</p><h2>Why does monopoly restrict output?</h2><ol class="steps"><li>The demand curve is downward-sloping: selling more units requires a lower price.</li><li><strong>MR = MC</strong> identifies profit-maximizing quantity, not the price.</li><li>Read upward from that quantity to the <strong>demand curve</strong> to find the monopoly price.</li><li>Efficient output is where <strong>P = MC</strong>; monopoly normally produces less and creates deadweight loss.</li></ol><div class="formula" id="equation">D: P = 100 − 2Q<br>MR = 100 − 4Q<br>MC = 20 + Q</div><p class="hint">Assumptions: one-price monopoly, linear demand and costs, fixed cost $160. The efficient benchmark uses the same marginal cost curve and ignores externalities.</p></section>
+ </div>
+</div>
+<footer class="foot"><p><strong>ECO 201 · Economics Interactive Lab</strong> | Illustrative models for learning, not real business forecasts. No accounts, analytics, or student data collection.</p><p><a href="https://openstax.org/books/principles-microeconomics-3e/pages/9-introduction-to-a-monopoly" target="_blank" rel="noopener noreferrer">Read the related OpenStax chapter ↗</a> · <a href="index.html">All learning apps</a></p><div class="actions"><button type="button" id="copy-result">Copy my results</button><button type="button" id="print-result">Print / Save as PDF</button><span id="utility-status" class="status" role="status" aria-live="polite"></span></div></footer></main>
+<script>'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const money = v => (v < 0 ? '-$' + Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0}) : '$' + v.toLocaleString('en-US',{maximumFractionDigits:0}));
+const one = v => Number(v).toFixed(1);
+const int = v => Math.round(v).toLocaleString('en-US');
+const clamp = (v,l,h) => Math.max(l,Math.min(h,v));
+const setText = (sel, v) => { const el=$(sel); if(el)el.textContent=String(v); };
+const metric = (label, value, status='')=>`<div class="metric ${status}"><b>${value}</b><small>${label}</small></div>`;
+const statusMsg = (el,text,kind='')=>{ el.className='feedback '+kind; el.textContent=text; };
+const a11yMode = (mode)=>{
+  $$('.mode-nav button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mode===mode)));
+  $$('.mode-panel').forEach(p=>p.hidden=p.dataset.modePanel!==mode);
+  setText('#current-mode-label',mode[0].toUpperCase()+mode.slice(1)+' mode');
+  if(typeof window.onModeChange ==='function') window.onModeChange(mode);
+};
+document.addEventListener('DOMContentLoaded',()=>{
+  $$('.mode-nav button').forEach(b=>b.addEventListener('click',()=>a11yMode(b.dataset.mode)));
+  const copy=$('#copy-result');
+  if(copy)copy.addEventListener('click',async()=>{
+    const t= typeof window.resultsText==='function'?window.resultsText():document.title;
+    try{await navigator.clipboard.writeText(t);setText('#utility-status','Results copied to clipboard.');}
+    catch(err){ const node=document.createElement('textarea');node.value=t;node.style.position='fixed';node.style.opacity='0';document.body.appendChild(node);node.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}node.remove();setText('#utility-status',ok?'Results copied to clipboard.':'Clipboard unavailable. Use Print / Save PDF instead.');}
+  });
+  const p=$('#print-result');if(p)p.addEventListener('click',()=>window.print());
+});
+// Graph vocabulary: line patterns and geometric markers carry the meaning;
+// color is supplementary, never the only identifier.
+const chartPresets = {
+  demand:   {pattern:'',marker:'circle',style:'solid with circles'},
+  revenue:  {pattern:'13 6',marker:'diamond',style:'long-dashed with diamonds'},
+  cost:     {pattern:'2 7',marker:'square',style:'dotted with squares'},
+  average:  {pattern:'13 5 3 5',marker:'triangle',style:'dash-dot with triangles'},
+  historic: {pattern:'5 5 2 5',marker:'cross',style:'alternating-dash with X marks'}
+};
+const svgEscape = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const markerSvg = (x,y,shape,color,size=5.4)=>{
+  const s=size,core=`fill="white" stroke="${color}" stroke-width="2.7" vector-effect="non-scaling-stroke"`;
+  if(shape==='diamond')return `<path d="M ${x} ${y-s} L ${x+s} ${y} L ${x} ${y+s} L ${x-s} ${y} Z" ${core}/>`;
+  if(shape==='square')return `<rect x="${x-s}" y="${y-s}" width="${2*s}" height="${2*s}" ${core}/>`;
+  if(shape==='triangle')return `<path d="M ${x} ${y-s-1} L ${x+s+1} ${y+s} L ${x-s-1} ${y+s} Z" ${core}/>`;
+  if(shape==='cross')return `<path d="M ${x-s} ${y-s} L ${x+s} ${y+s} M ${x+s} ${y-s} L ${x-s} ${y+s}" fill="none" stroke="${color}" stroke-width="3.4" vector-effect="non-scaling-stroke"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${s}" ${core}/>`;
+};
+const makeChart = cfg => {
+  const W=790,H=430,L=70,R=38,T=34,B=54,pw=W-L-R,ph=H-T-B;
+  const sx=q=>L+pw*q/cfg.maxQ,sy=p=>T+ph*(1-p/cfg.maxP);
+  const strokes=[];
+  const plotPath=(fn,end=cfg.maxQ)=>{
+    let paths=[],drawing=false;
+    for(let i=0;i<=200;i++){
+      const q=i*end/200,p=fn(q);
+      if(!Number.isFinite(p)){drawing=false;continue;}
+      paths.push(`${drawing?'L':'M'}${sx(q).toFixed(2)} ${sy(p).toFixed(2)}`);drawing=true;
+    }
+    return paths.join(' ');
+  };
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${svgEscape(cfg.aria)}" ${document.getElementById('chart-summary')?'aria-describedby="chart-summary"':''}><title>${svgEscape(cfg.title||'Economic relationships chart')}</title><desc>${svgEscape(cfg.aria)}</desc><defs><clipPath id="plotclip"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath><pattern id="area-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fff0f2"/><line x1="0" y1="0" x2="0" y2="9" stroke="#8c2539" stroke-width="3"/></pattern></defs>`;
+  for(let i=0;i<=5;i++){
+    const q=cfg.maxQ*i/5,p=cfg.maxP*i/5;
+    svg+=`<line x1="${sx(q)}" y1="${T}" x2="${sx(q)}" y2="${T+ph}" stroke="#e6eaee"/><text x="${sx(q)}" y="${H-30}" text-anchor="middle" fill="#303e49" font-size="15">${int(q)}</text>`;
+    svg+=`<line x1="${L}" y1="${sy(p)}" x2="${L+pw}" y2="${sy(p)}" stroke="#e6eaee"/><text x="${L-11}" y="${sy(p)+5}" text-anchor="end" fill="#303e49" font-size="15">${int(p)}</text>`;
+  }
+  svg+=`<path d="M ${L} ${T} V ${T+ph} H ${L+pw}" fill="none" stroke="#263644" stroke-width="2.2"/><text x="${L+pw/2}" y="${H-5}" text-anchor="middle" fill="#1c2b37" font-size="16" font-weight="800">Quantity (Q)</text><text x="17" y="${T+ph/2}" transform="rotate(-90 17 ${T+ph/2})" text-anchor="middle" fill="#1c2b37" font-size="16" font-weight="800">Price / cost ($)</text>`;
+  svg+='<g clip-path="url(#plotclip)">';
+  if(cfg.polygons)for(const po of cfg.polygons){
+    const pts=po.pts.map(([q,p])=>`${sx(q).toFixed(1)},${sy(p).toFixed(1)}`).join(' ');
+    svg+=`<polygon points="${pts}" fill="url(#area-hatch)" stroke="#732b3b" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+  }
+  for(const [idx,c] of cfg.curves.entries()){
+    const st=chartPresets[c.type]||chartPresets[['demand','revenue','cost','average','historic'][idx]]||chartPresets.demand;
+    const pattern=c.pattern===undefined?st.pattern:c.pattern,marker=c.marker||st.marker;
+    svg+=`<path d="${plotPath(c.fn,c.end||cfg.maxQ)}" fill="none" stroke="${c.color||'#293541'}" stroke-width="${c.width||4}" ${pattern?`stroke-dasharray="${pattern}"`:''} stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+    const end=c.end||cfg.maxQ;
+    for(const f of [.24,.52,.80]){
+      const q=f*end,p=c.fn(q);
+      if(Number.isFinite(p)&&p>=cfg.maxP*.04&&p<=cfg.maxP*.96)svg+=markerSvg(sx(q),sy(p),marker,c.color||'#293541',5.4);
+    }
+  }
+  if(cfg.vlines)for(const v of cfg.vlines){
+    if(!Number.isFinite(v.q))continue;
+    const stroke=v.color||'#303743';
+    svg+=`<path d="M ${sx(v.q)} ${sy(0)} V ${sy(v.y||0)}" stroke="${stroke}" stroke-width="2.4" stroke-dasharray="${v.pattern||'9 5 2 5'}" fill="none" vector-effect="non-scaling-stroke"/>`;
+  }
+  if(cfg.hlines)for(const v of cfg.hlines){
+    svg+=`<path d="M ${sx(0)} ${sy(v.p)} H ${sx(v.q)}" stroke="${v.color||'#303743'}" stroke-width="2.2" stroke-dasharray="6 5" fill="none" vector-effect="non-scaling-stroke"/>`;
+  }
+  if(cfg.points)for(const v of cfg.points){
+    if(!Number.isFinite(v.q)||!Number.isFinite(v.p))continue;
+    svg+=markerSvg(sx(v.q),sy(v.p),v.shape||'circle',v.color||'#171f28',7.3);
+  }
+  svg+='</g>';
+  // Curve labels are printed on the curves in addition to legend keys and the data table.
+  const positioned=[];
+  for(const c of cfg.curves){
+    if(!c.short)continue;
+    const candidates=[.84,.70,.57,.44,.32,.20];let chosen=null;
+    for(const f of candidates){
+      const q=f*(c.end||cfg.maxQ),p=c.fn(q);
+      if(!Number.isFinite(p)||p<cfg.maxP*.09||p>cfg.maxP*.91)continue;
+      const x=sx(q)+10,y=sy(p)-12;
+      if(positioned.some(t=>Math.abs(t.x-x)<52&&Math.abs(t.y-y)<25))continue;
+      chosen={x,y};break;
+    }
+    if(!chosen)continue;
+    positioned.push(chosen);
+    const w=15+9*c.short.length,x=Math.min(chosen.x,W-w-10),y=chosen.y;
+    svg+=`<rect x="${x-5}" y="${y-16}" width="${w}" height="23" rx="5" fill="#fff" stroke="#c8d1d8" stroke-width="1"/><text x="${x+2}" y="${y}" fill="#152733" font-size="16" font-weight="900">${svgEscape(c.short)}</text>`;
+  }
+  if(cfg.polygons?.length){
+    const po=cfg.polygons[0],qx=po.pts.reduce((s,x)=>s+x[0],0)/po.pts.length,py=po.pts.reduce((s,x)=>s+x[1],0)/po.pts.length;
+    const xa=sx(qx),ya=sy(py);
+    if(Number.isFinite(xa)&&Number.isFinite(ya))svg+=`<rect x="${xa-19}" y="${ya-16}" width="38" height="23" rx="5" fill="#fff" stroke="#732b3b"/><text x="${xa}" y="${ya}" text-anchor="middle" fill="#57212d" font-size="15" font-weight="900">DWL</text>`;
+  }
+  svg+='</svg>';return svg;
+};
+
+const mon = {a:100,c:20,q:16,b:2,d:1,F:160,stage:0};
+const mCalc = (q)=>{
+  const price=Math.max(0,mon.a-mon.b*q),mr=mon.a-2*mon.b*q,mc=mon.c+mon.d*q;
+  const rev=price*q,vc=mon.c*q+.5*mon.d*q*q,tc=mon.F+vc;
+  const qc=clamp((mon.a-mon.c)/(mon.b+mon.d),0,40);
+  const dwl=.5*(mon.b+mon.d)*Math.pow(q-qc,2);
+  return {q,price,mr,mc,rev,tc,profit:rev-tc,cs:.5*mon.b*q*q,dwl,qc};
+};
+const mOpt = ()=>clamp((mon.a-mon.c)/(2*mon.b+mon.d),0,40);
+const monDraw=()=>{
+  const s=mCalc(mon.q),opt=mCalc(mOpt()),eff=mCalc(s.qc);
+  setText('#q-val',one(mon.q));setText('#demand-val',money(mon.a));setText('#cost-val',money(mon.c));
+  $('#metrics').innerHTML=metric('Price charged',money(s.price))+metric('Economic profit',money(s.profit),s.profit>=0?'positive':'negative')+metric('Consumer surplus',money(s.cs))+metric('Deadweight loss',money(s.dwl),s.dwl<5?'positive':'negative');
+  let poly=[];if(mon.q<eff.q-.65){poly=[{pts:[[mon.q,mon.a-2*mon.q],[mon.q,mon.c+mon.q],[eff.q,eff.price]],fill:'#d04b5d',opacity:.3}];}
+  else if(mon.q>eff.q+.65){poly=[{pts:[[eff.q,eff.price],[mon.q,mon.a-2*mon.q],[mon.q,mon.c+mon.q]],fill:'#d04b5d',opacity:.3}];}
+  $('#chart').innerHTML=makeChart({maxQ:40,maxP:120,aria:`Quantity ${one(s.q)}, price ${money(s.price)}, profit ${money(s.profit)}. Demand slopes down, marginal revenue lies below demand, marginal cost slopes up. Efficient quantity is ${one(eff.q)}.`,polygons:poly,
+    curves:[{fn:q=>mon.a-mon.b*q,color:'#245b82',type:'demand',short:'D'},{fn:q=>mon.a-2*mon.b*q,color:'#a52235',type:'revenue',short:'MR'},{fn:q=>mon.c+mon.d*q,color:'#145c43',type:'cost',short:'MC'},{fn:q=>q<1.2?NaN:mon.F/q+mon.c+.5*mon.d*q,color:'#855909',type:'average',short:'ATC',width:3.7}],
+    vlines:[{q:s.q,y:s.price,color:'#843042',pattern:'5 7'},{q:eff.q,y:eff.price,color:'#303b6a',pattern:'14 5 3 5'}],
+    hlines:[{p:s.price,q:s.q,color:'#843042'}],points:[{q:opt.q,p:opt.mc,color:'#192d40',shape:'cross'},{q:s.q,p:s.price,color:'#843042',shape:'circle'},{q:eff.q,p:eff.price,color:'#303b6a',shape:'square'}]});
+  setText('#chart-summary',`Chosen output Q = ${one(s.q)}; demand price ${money(s.price)}; MR ${money(s.mr)}; MC ${money(s.mc)}; ATC ${s.q?money(s.tc/s.q):'undefined at zero output'}. Profit maximum occurs at Q = ${one(opt.q)}; efficient output at Q = ${one(eff.q)}. Deadweight loss is ${money(s.dwl)}. When the area is large enough to see, deadweight loss is marked with diagonal hatching. D is solid with circles, MR dashed with diamonds, MC dotted with squares, and ATC dash-dot with triangles.`);
+  $('#chart-data-rows').innerHTML=[['Your output',s],['Profit maximum',opt],['Efficient output',eff]].map(([label,v])=>`<tr><th scope="row">${label}</th><td>${one(v.q)}</td><td>${money(v.price)}</td><td>${money(v.mr)}</td><td>${money(v.mc)}</td><td>${v.q?money(v.tc/v.q):'Undefined at Q = 0'}</td></tr>`).join('');
+  $('#comparison').innerHTML=[['Your choice',s],['Max. profit (MR = MC)',opt],['Efficient (P = MC)',eff]].map(([label,d])=>`<tr><th scope="row">${label}</th><td>${one(d.q)}</td><td>${money(d.price)}</td><td>${money(d.profit)}</td><td>${money(d.dwl)}</td></tr>`).join('');
+  if(Math.abs(mon.q-opt.q)<=.5){setText('#insight-title','You are near maximum profit');setText('#insight-text',`MR (${money(s.mr)}) is close to MC (${money(s.mc)}). At this quantity, cutting or adding output will not improve profit much.`);}
+  else if(mon.q<opt.q){setText('#insight-title','Producing more could raise profit');setText('#insight-text',`Marginal revenue is ${money(s.mr)}, above marginal cost of ${money(s.mc)}. Adding output increases profit until MR and MC converge.`);}
+  else{setText('#insight-title','You may be producing too much for maximum profit');setText('#insight-text',`Marginal cost is ${money(s.mc)}, above marginal revenue of ${money(s.mr)}. Reducing output moves toward the profit maximum.`);}
+  $('#equation').innerHTML=`Demand: P = ${int(mon.a)} − 2Q<br>Marginal revenue: MR = ${int(mon.a)} − 4Q<br>Marginal cost: MC = ${int(mon.c)} + Q<br>MR = MC → Q = ${one(opt.q)}; P = ${money(opt.price)}<br>P = MC → Q = ${one(eff.q)}.`;
+};
+const mChallenges=[
+ {prompt:'Adjust production to maximize the monopolist\'s economic profit. How much should the firm produce?',check:()=>Math.abs(mon.q-mOpt())<=.5,success:()=>`Correct. MR = MC at approximately Q = ${one(mOpt())}; the price is read from demand, not the MR curve.`,failure:()=>`Not quite. At your choice, MR is ${money(mCalc(mon.q).mr)} and MC is ${money(mCalc(mon.q).mc)}. Move quantity toward where they are equal.`},
+ {prompt:'Now choose the allocatively efficient quantity, where willingness to pay equals marginal cost.',check:()=>Math.abs(mon.q-mCalc(mon.q).qc)<=.5,success:()=>`Exactly. At Q = ${one(mCalc(mon.q).qc)}, P = MC, so deadweight loss is essentially zero.`,failure:()=>`Check P = MC. Currently price is ${money(mCalc(mon.q).price)} and MC is ${money(mCalc(mon.q).mc)}.`},
+ {prompt:'Why does a single-price monopolist usually produce less than the efficient output?',options:[['a','Because MR is below price when demand slopes downward.'],['b','Because the firm sets price equal to MC.'],['c','Because all fixed costs disappear.']],answer:'a',check:()=>$('#task input[name="reason"]:checked')?.value==='a',success:()=>`Correct. The monopolist equates MR with MC; society's efficient benchmark is P = MC.`,failure:()=>`Think about why extra sales require the monopolist to reduce the price on units already sold.`}
+];
+const mRenderTask=()=>{
+ const t=mChallenges[mon.stage];$('#task').innerHTML=`<h3>${mon.stage+1}. ${t.prompt}</h3>`+(t.options?`<fieldset><legend>Choose one answer</legend>${t.options.map(([v,n])=>`<label class="answer"><input type="radio" name="reason" value="${v}"><span>${n}</span></label>`).join('')}</fieldset>`:'<p class="hint">Use the quantity slider above, then select Check my decision.</p>');
+ setText('#progress',`${mon.stage+1} of ${mChallenges.length}`);$('#grade').hidden=false;$('#next').hidden=true;statusMsg($('#task-feedback'),'');
+};
+const mGrade=()=>{
+ const t=mChallenges[mon.stage],ok=t.check();statusMsg($('#task-feedback'),ok?t.success():t.failure(),ok?'good':'bad');if(ok){$('#grade').hidden=true;$('#next').hidden=false;$('#next').textContent=mon.stage===2?'Start again':'Next challenge →';}
+};
+const mUpdate=()=>{mon.q=Number($('#q').value);mon.a=Number($('#demand').value);mon.c=Number($('#cost').value);monDraw();};
+window.resultsText=()=>{const s=mCalc(mon.q);return `ECO 201 • Monopoly pricing\nQuantity: ${one(s.q)}\nPrice: ${money(s.price)}\nProfit: ${money(s.profit)}\nDWL: ${money(s.dwl)}\nProfit-max quantity: ${one(mOpt())}\nEfficient quantity: ${one(s.qc)}\nExplain: Why do the monopoly and efficient outcomes differ?`;};
+document.addEventListener('DOMContentLoaded',()=>{
+ ['q','demand','cost'].forEach(id=>$('#'+id).addEventListener('input',mUpdate));
+ $('#reset').addEventListener('click',()=>{mon.a=100;mon.c=20;mon.q=16;$('#q').value=16;$('#demand').value=100;$('#cost').value=20;monDraw();});
+ $('#grade').addEventListener('click',mGrade);$('#next').addEventListener('click',()=>{mon.stage=(mon.stage+1)%3;mRenderTask();});
+ mRenderTask();monDraw();
+});
+</script></body></html>

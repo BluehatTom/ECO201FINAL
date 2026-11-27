@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#C41230">
+<meta name="description" content="A step-by-step, accessible ECO 201 coffee-shop economics lab with realistic pricing and buildable D, MR, MC, and ATC curves.">
+<title>Coffee Shop Competition — ECO 201 Interactive Lab</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light;--ink:#202a36;--muted:#4c5b6b;--line:#d4dce3;--red:#C41230;--red-dark:#941124;--paper:#f5f6f7;--off:#f9fafb;--panel:#fff;--navy:#1e2b39;--focus:#e99b28;--good:#125c42;--bad:#9d2632;--d:#245579;--mr:#85364b;--mc:#1d6250;--atc:#895e17}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.45}
+button,input{font:inherit}button{cursor:pointer;border:1px solid #9eacb8;border-radius:9px;padding:10px 13px;background:#fff;color:var(--ink);font-weight:720}
+button:hover{background:#eaf0f4}button:disabled{cursor:not-allowed;opacity:.52}button.primary{background:var(--red);color:#fff;border-color:var(--red)}button.primary:hover{background:var(--red-dark)}
+button[aria-pressed="true"]{background:#253b50;color:white;border-color:#253b50}
+:focus-visible{outline:3px solid var(--focus)!important;outline-offset:3px}
+a{color:#901127;text-underline-offset:3px}
+.skip{position:absolute;top:-100px;left:14px;padding:11px;background:white;z-index:99}.skip:focus{top:7px}
+header{background:var(--navy);color:#fff;border-top:6px solid var(--red)}.head-inner{max-width:1270px;margin:auto;padding:22px 23px 23px;display:flex;gap:16px;justify-content:space-between;align-items:start}
+.kicker{font-weight:850;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:#e8ebef;margin:0 0 6px}.crumb{margin:0 0 13px;font-size:.82rem;color:#d8e2e9}.crumb a{color:#fff}
+header h1{font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 7px}header p.desc{margin:0;max-width:800px;color:#e2e8ed;font-size:.99rem}
+.tag{white-space:nowrap;border:1px solid #abb7c1;border-radius:40px;padding:8px 13px;font-size:.8rem;font-weight:800}
+main{max-width:1270px;margin:auto;padding:20px 22px 65px}
+.modebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.modebar .modes{display:inline-flex;gap:5px;padding:5px;border:1px solid var(--line);border-radius:12px;background:white}.modes button{border:0;background:transparent;padding:10px 14px;white-space:nowrap}.modes button[aria-pressed=true]{background:var(--red);color:#fff}
+.modebar .subtle{font-size:.83rem;color:var(--muted);font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);align-items:start;gap:17px}.panel{min-width:0;padding:20px;border:1px solid var(--line);background:var(--panel);border-radius:15px;box-shadow:0 2px 7px #28374808}
+.panel h2{font-size:1.18rem;letter-spacing:-.01em;margin:0 0 6px}.panel h3{font-size:1.02rem;margin:0 0 7px}.panel p{margin:6px 0 11px}.eyebrow{font-size:.71rem;color:var(--red-dark);font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}.hint{color:var(--muted);font-size:.88rem}
+.right{display:grid;gap:16px;min-width:0}
+.mini-step{font-size:.82rem;color:#334456;background:#f0f3f6;border:1px solid #d6dfe6;padding:9px 12px;border-radius:8px;margin:13px 0 11px}
+.builder{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 8px;align-items:center}.builder button{font-size:.85rem;padding:9px 11px;display:inline-flex;align-items:center;gap:5px}.builder button.add{border:1px solid #788b9c;background:white}.builder button.add[aria-pressed=true]{background:#263c50;border-color:#263c50;color:white}
+.builder .static-pill{font-size:.83rem;font-weight:850;border:1px solid #c4d3dd;background:#e9f0f4;padding:9px 12px;border-radius:8px;white-space:nowrap}.builder .reset-button{font-size:.8rem;padding:9px 10px;color:#33465a}
+.plot-scroll{border:1px solid #d3dae0;background:#fff;border-radius:11px;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.plot-scroll svg{width:100%;min-width:625px;height:auto;display:block}
+.plot-caption{font-size:.84rem;color:#475769;margin:7px 0 10px!important}
+.key{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.key-item{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd5dd;background:#fff;border-radius:7px;padding:6px 9px;font-size:.79rem;font-weight:750}
+.key svg{width:35px;height:17px;overflow:visible;flex:none}
+.narrative{background:#f0f4f7;border:1px solid #cbd7df;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.89rem;color:#283b49}
+.narrative strong{display:block;margin-bottom:3px}.narrative p{margin:0}
+.details{margin-top:12px;border:1px solid #cbd5df;border-radius:9px;overflow:hidden;background:#fff}.details>summary{font-weight:800;padding:11px 13px;cursor:pointer;background:#f6f8fa;color:#283847}.details>summary:hover{background:#ebf1f4}.details[open]>summary{border-bottom:1px solid var(--line)}
+.table-wrap{overflow-x:auto;max-width:100%;padding:8px}table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}caption{text-align:left;caption-side:top;color:#4b5a68;padding:6px 3px 9px;line-height:1.45}th,td{text-align:right;padding:8px 9px;border-bottom:1px solid #e2e7ed}th:first-child,td:first-child{text-align:left}th{background:#f5f7f9;color:#304253}tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}.metric{border:1px solid #d6dfe5;border-radius:10px;background:var(--off);padding:12px 9px}.metric .number{font-size:clamp(1.03rem,1.7vw,1.36rem);font-weight:850;letter-spacing:-.018em;display:block;font-variant-numeric:tabular-nums}.metric .label{font-size:.73rem;font-weight:690;color:#526173;margin-top:4px;display:block}.good{color:var(--good)}.bad{color:var(--bad)}
+.market-note{background:#fbf9f3;border:1px solid #e0d5b6;border-radius:10px;padding:11px 13px;margin-top:13px}.market-note strong{display:block}.market-note p{font-size:.88rem;margin:4px 0 0}.market-note .small{font-size:.78rem;color:#544a36}
+.control-group{margin-top:14px}.control-group label{font-weight:800;display:block;margin-bottom:8px}.price-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.price-head output{font-size:1.23rem;color:var(--red-dark);font-weight:900;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:25px;accent-color:var(--red);cursor:pointer}.range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}.price-input{display:flex;gap:8px;align-items:center;margin-top:10px}.price-input label{margin:0;font-size:.83rem;font-weight:680}.price-input input{width:99px;max-width:100%;padding:8px;border:1px solid #8699a6;border-radius:7px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.buttons button{font-size:.87rem}.buttons button:disabled{background:#eef0f2}
+.entry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:11px 0 5px}.entry-stage{text-align:center;border:1px solid #ccd6de;border-radius:8px;padding:8px 3px;background:#fafbfc}.entry-stage.current{border:2px solid #293e51;background:#ecf1f5;padding:7px 2px}.entry-stage strong{display:block;font-size:1rem}.entry-stage span{display:block;font-size:.7rem;line-height:1.3;color:#495a68}
+.action-message{min-height:0;border-left:3px solid #335c78;background:#f2f6f8;padding:10px 12px;font-size:.87rem;margin-top:13px;line-height:1.44}
+.profit-contrast{margin-top:10px;border:1px solid #e2e7eb;border-radius:10px;padding:11px 13px;background:#fff}.profit-contrast dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:.86rem}.profit-contrast dt{color:#4a5b6a}.profit-contrast dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+.mode-panel[hidden]{display:none}.steps{padding-left:22px;margin:10px 0}.steps li{margin-bottom:8px}.choice{padding:12px 13px;border:1px solid #dce3e8;background:#f9fafb;border-radius:9px;margin:12px 0}.choice strong{display:block;margin-bottom:5px}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.83rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f6;padding:13px;border-radius:9px;margin-top:13px;color:#223644}
+.feedback{background:#edf3f7;border-radius:9px;padding:10px 12px;font-size:.88rem;font-weight:650;margin-top:11px}.feedback:empty{display:none}.feedback.good{background:#e5f4eb;color:#115734}.feedback.bad{background:#fbecef;color:#8b1930}
+#challenge-status{font-weight:800;color:var(--muted);font-size:.85rem}.small{font-size:.8rem;color:#536474}.divider{height:1px;background:#e0e6eb;margin:15px 0}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+footer{color:#526374;font-size:.8rem;margin:20px 2px 0}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1.55fr) minmax(275px,1fr)}.panel{padding:16px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}main{padding:15px 12px 45px}.head-inner{padding:19px 14px;flex-wrap:wrap}.modebar .modes{width:100%}.modes button{flex:1;padding:10px 7px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:570px){.modes button{font-size:.78rem;padding:8px 3px;min-width:0;white-space:normal}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.builder button{font-size:.82rem}.key-item{flex:1 1 133px}.head-inner .tag{display:none}.modebar .subtle{font-size:.78rem}.panel{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.plot-scroll,.key-item,.metric,.narrative,.entry-stage,.builder button{border:2px solid CanvasText}.plot-scroll svg,.key svg{forced-color-adjust:none}button[aria-pressed=true]{border:3px solid Highlight}}
+@media print{header{background:white;color:black}.head-inner .desc,.head-inner .crumb,.kicker{color:black}body{background:white}.panel{box-shadow:none;break-inside:avoid}.builder,.buttons,.modebar,.right .control-group{display:none}.layout{display:block}.right{margin-top:16px}}
+</style>
+<style data-eco201-theme="miami">/* ECO 201 Miami theme, Fall 2026. Source: https://miamioh.edu/brand/style/ and https://miamioh.edu/brand/style/typography.html. Keep chart series colors and instructional state distinct. */
+:root{color-scheme:light;--eco-red:#C41230;--eco-accent:#AD102A;--eco-white:#FFFFFF;--eco-warm:#FAF9F7;--eco-tan:#EDECE2;--eco-ink:#000000;--eco-muted:#666666;--eco-slate:#3E5468;--eco-border:#CCC9B8;--eco-font:"Proxima Nova",Arial,Helvetica,sans-serif}
+html{color-scheme:light}
+body{font-family:var(--eco-font)!important;background:var(--eco-warm)!important}
+button,input,select,textarea{font-family:var(--eco-font)!important}
+h1,h2,h3,h4{font-family:var(--eco-font)!important}
+a{ text-underline-offset:.16em }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--eco-slate)!important;outline-offset:3px!important;box-shadow:0 0 0 2px #fff!important}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--eco-red)}
+.eco201-masthead{box-sizing:border-box;background:var(--eco-red)!important;color:#fff!important;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.55rem 1.25rem;margin:0!important;padding:.7rem clamp(1rem,3vw,2rem)!important;border:0;font-family:var(--eco-font)!important;line-height:1.35;min-width:0;max-width:none!important}
+.eco201-masthead .eco201-institution{font-size:1.04rem;font-weight:700;display:block;color:#fff!important}
+.eco201-masthead .eco201-context{font-size:.875rem;display:block;color:#fff!important}
+.eco201-masthead a{font-size:.95rem;font-weight:700;color:#fff!important;text-decoration:underline!important;text-underline-offset:.18em;padding:.25rem .1rem;white-space:normal}
+.eco201-masthead a:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 0 2px #000!important}
+.eco201-page-title{font-size:clamp(1.45rem,3vw,2rem)!important;line-height:1.2!important;color:#000!important;background:#fff!important;margin:0!important;padding:1rem clamp(1rem,3vw,2rem)!important;border-bottom:2px solid var(--eco-red)}
+.eco201-skip{position:absolute;left:1rem;top:0;transform:translateY(-200%);z-index:10000;background:#fff;color:#000;padding:.8rem;font-weight:700}
+.eco201-skip:focus{transform:none}
+header[data-eco201-original-header]{background:#fff!important;color:#000!important;border-top:0!important;border-bottom:2px solid var(--eco-red)!important;box-shadow:none!important}
+header[data-eco201-original-header] :is(h1,h2,p,.dek,.subtitle,.brand,.course-id,.course,.crumb,.eyebrow,.chapter-tag){color:#000!important}
+header[data-eco201-original-header] :is(a,.eyebrow){color:var(--eco-accent)!important}
+header[data-eco201-original-header] :is(.chapter-tag,.hero-note){color:var(--eco-ink)!important;background:#fff!important;border-color:var(--eco-border)!important}
+header[data-eco201-original-header] .brand{display:none!important}
+header[data-eco201-original-header] .brand+.crumb,header[data-eco201-original-header] .brand+.course{margin-top:0!important}
+@media(max-width:480px){.eco201-masthead{padding:.65rem 1rem!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.eco201-masthead{background:white!important;color:black!important;border-bottom:2px solid #000!important}.eco201-masthead *{color:black!important}.eco201-masthead a{display:none!important}}
+:root{--red:#C41230;--red-d:#AD102A;--red-dark:#AD102A;--redDark:#AD102A;--miami:#C41230;--miami-dark:#AD102A;--accent:#C41230;--viz-accent:#C41230;--viz-accent-bg:#EDECE2;--ink:#000000;--text:#000000;--muted:#666666;--viz-text:#000000;--viz-muted:#666666;--bg:#FAF9F7;--paper:#FFFFFF;--surface:#FFFFFF;--card:#FFFFFF;--viz-card:#FFFFFF;--viz-panel:#FAF9F7;--white:#FFFFFF;--line:#CCC9B8;--border:#CCC9B8;--edge:#CCC9B8;--viz-border:#CCC9B8;--focus:#3E5468;--ring:#EFDB72;--radius:8px}
+.card,.panel,.guide,.hub-card,.tool-card{border-radius:8px!important;box-shadow:none!important}
+button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
+button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to coffee shop lab</a>
+<div class="eco201-masthead"><div><span class="eco201-institution">Miami University</span><span class="eco201-context">Department of Commerce &nbsp;·&nbsp; ECO 201 &nbsp;·&nbsp; Chapter 10</span></div><a href="index.html">All learning labs</a></div>
+
+<header data-eco201-original-header><div class="head-inner"><div><p class="kicker">Miami University · Department of Commerce</p><p class="crumb"><a href="index.html">ECO 201 Interactive Economics Lab</a> / Chapter 10</p><h1>Coffee Shop Competition</h1><p class="desc">Choose a realistic coffee price, build the economics graph one curve at a time, and see what happens when new cafés enter the neighborhood.</p></div><span class="tag">CHAPTER 10 · ECO 201</span></div></header>
+<main id="main">
+<div class="modebar"><div class="modes" role="group" aria-label="Learning mode"><button type="button" data-mode="explore" aria-pressed="true">01 · Explore</button><button type="button" data-mode="challenge" aria-pressed="false">02 · Challenge</button><button type="button" data-mode="explain" aria-pressed="false">03 · Explain</button></div><span class="subtle">Graph begins with demand only; you choose what appears next.</span></div>
+<div class="layout">
+<section class="panel" aria-labelledby="graph-title">
+<p class="eyebrow">One shop · one market · realistic daily prices</p>
+<h2 id="graph-title">Build the graph</h2>
+<p class="hint">Begin with the shop's demand curve. Use these buttons to add only the relationships you're ready to discuss.</p>
+<div class="mini-step" id="build-tip">Step 1: Demand slopes down because a higher coffee price generally means fewer cups sold.</div>
+<div class="builder" role="group" aria-label="Add or remove economics curves and markers">
+<span class="static-pill" aria-label="Demand is always visible">✓ 1. Demand (D)</span>
+<button type="button" class="add" id="toggle-mr" aria-pressed="false" aria-controls="coffee-plot">+ 2. Add MR</button>
+<button type="button" class="add" id="toggle-mc" aria-pressed="false" aria-controls="coffee-plot">+ 3. Add MC</button>
+<button type="button" class="add" id="toggle-atc" aria-pressed="false" aria-controls="coffee-plot">+ 4. Add ATC</button>
+<button type="button" class="add" id="toggle-best" aria-pressed="false" aria-controls="coffee-plot">+ 5. Mark best output</button>
+<button type="button" id="chart-reset" class="reset-button">Clear added lines</button>
+</div>
+<div class="plot-scroll" id="chart-region" tabindex="0" role="region" aria-label="Economic chart. On smaller screens, use arrow keys to scroll horizontally in this region. A text interpretation and data table follow.">
+<svg id="coffee-plot" viewBox="0 0 760 425" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><text x="30" y="40">Loading economic graph…</text></svg>
+</div>
+<p class="plot-caption">Horizontal axis: cups sold per day (Q). Vertical axis: dollars per cup (P and cost). The open circle marks your price and sales quantity; the square replaces it if your choice matches the best price. <span class="mobile-note">On smaller screens, swipe sideways inside the graph to see all quantities.</span></p>
+<div id="chart-key" class="key" aria-label="Visible curves and marker styles"></div>
+<div class="narrative" id="chart-narrative" role="status" aria-live="polite" aria-atomic="true"><strong>Demand only</strong><p>Choose a price to see how many cups customers buy.</p></div>
+<div class="metrics" aria-label="Results for your selected price">
+<div class="metric"><span class="number" id="metric-cups">—</span><span class="label">Cups sold per day</span></div>
+<div class="metric"><span class="number" id="metric-revenue">—</span><span class="label">Daily revenue</span></div>
+<div class="metric"><span class="number" id="metric-total-cost">—</span><span class="label">Daily economic cost</span></div>
+<div class="metric"><span class="number" id="metric-profit">—</span><span class="label">Daily economic profit</span></div>
+</div>
+<details class="details"><summary>View numerical chart data (accessible table)</summary><div class="table-wrap"><table><caption>The same demand, MR, MC, and ATC values depicted in the graph. Values are in dollars per cup; n/a means ATC is undefined when quantity is zero.</caption><thead><tr><th scope="col">Point</th><th scope="col">Cups (Q)</th><th scope="col">Demand (D)</th><th scope="col">MR</th><th scope="col">MC</th><th scope="col">ATC</th></tr></thead><tbody id="table-data"></tbody></table></div></details>
+<div class="buttons"><button type="button" id="copy-results">Copy my results</button><button type="button" id="print-results">Print / save as PDF</button></div><div id="copy-feedback" role="status" aria-live="polite" class="small"></div>
+<div class="market-note"><strong id="market-heading">The short-run advantage</strong><p id="market-explainer">A distinctive coffee shop can earn economic profit. Other shops notice and may enter.</p></div>
+</section>
+<div class="right">
+<section class="panel" aria-labelledby="manage-title">
+<p class="eyebrow">Explore · Business decision</p><h2 id="manage-title">Run your coffee shop</h2>
+<p class="hint">You sell one specialty coffee drink. Its price is a normal café price—not an artificial $30–$70 price.</p>
+<div class="control-group"><div class="price-head"><label for="coffee-price">Price per cup</label><output id="price-output" for="coffee-price">$6.25</output></div><input id="coffee-price" type="range" min="4.75" max="7.25" step="0.05" value="6.25"><div class="range-ends"><span>$4.75</span><span>$7.25</span></div><div class="price-input"><label for="price-number">Or type a price ($):</label><input id="price-number" aria-label="Coffee price in dollars" type="number" min="4.75" max="7.25" step="0.05" value="6.25" inputmode="decimal"></div></div>
+<div class="buttons"><button type="button" id="optimal-price" class="primary">Choose most profitable price</button></div>
+<div class="divider"></div>
+<h3>Nearby competition</h3><p class="hint">Competitors sell similar—but not identical—coffee. New shops reduce demand at your shop.</p>
+<div class="entry-grid" id="entry-stages" aria-label="Nearby competing cafés by market stage"></div>
+<div class="buttons"><button type="button" id="add-entrant">+ Another café opens</button><button type="button" id="long-run">Go to long run</button><button type="button" id="reset-market">Reset market</button></div>
+<div class="action-message" id="action-message" role="status" aria-live="polite">Two other cafés operate nearby. Your shop currently has strong demand.</div>
+<div class="profit-contrast"><h3>What would a profit-maximizing shop do?</h3><dl><dt>Best price today</dt><dd id="best-price">—</dd><dt>Best daily profit</dt><dd id="best-profit">—</dd><dt>Quantity at best price</dt><dd id="best-quantity">—</dd></dl><p class="small">New rivals enter in this example because a representative shop can earn economic profit, not because one student chose a poor price.</p></div>
+</section>
+<section class="panel mode-panel" data-mode-panel="explore"><p class="eyebrow">01 · Explore</p><h2>Try these in order</h2><ol class="steps"><li>Set the coffee price to $7.00, then $5.50. What happens to cups sold and profit?</li><li>Reveal <strong>MR</strong> and <strong>MC</strong>, then mark the optimal output.</li><li>Add <strong>ATC</strong> to compare the chosen price with average cost.</li><li>Let another café open. Repeat until long-run profit approaches zero.</li></ol></section>
+<section class="panel mode-panel" data-mode-panel="challenge" hidden><p class="eyebrow">02 · Challenge</p><h2>Three decisions</h2><div class="choice"><span id="challenge-status">Challenge 1 of 3</span><strong id="task-title">Find a profitable coffee price</strong><p id="task-prompt">With two neighboring cafés, select a coffee price that earns at least $125 in daily economic profit.</p></div><div class="buttons"><button type="button" id="check-answer" class="primary">Check my decision</button><button type="button" id="next-task" hidden>Next challenge →</button></div><div class="feedback" id="challenge-feedback" role="status" aria-live="polite"></div></section>
+<section class="panel mode-panel" data-mode-panel="explain" hidden><p class="eyebrow">03 · Explain</p><h2>Why does profit disappear?</h2><ol class="steps"><li>A differentiated product gives each shop <strong>downward-sloping demand</strong> and limited pricing power.</li><li><strong>MR = MC</strong> identifies its profit-maximizing quantity; the demand curve gives the corresponding price.</li><li>When economic profit is positive, <strong>entry shifts an existing firm's demand left</strong>. The price and profit that maximize earnings tend to fall.</li><li>At the illustrative long-run equilibrium, <strong>price = ATC</strong> and economic profit is zero, although <strong>price remains above MC</strong>.</li></ol><div class="formula" id="formulas"></div><p class="hint">The model isolates entry. Rival prices, advertising, and quality are held fixed. It is an illustration of the textbook long run, not a forecast of a real coffee shop.</p></section>
+</div>
+</div>
+<footer>Illustrative economic model for ECO 201, Chapter 10. Daily economic cost includes a $225 fixed/opportunity-cost component plus variable costs. Prices, quantities, and profits are hypothetical. Works entirely offline; no data is transmitted.</footer>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const model={b:.015,d:.0075,c:2.5,F:225,a0:8.15,delta:1.15/3,minFirms:2,maxFirms:5};
+const state={price:6.25,firms:2,showMR:false,showMC:false,showATC:false,showBest:false,mode:'explore',task:0,passed:false};
+const priceFormat=v=>'$'+v.toFixed(2), money=v=>(v<-.005?'−$':'$')+Math.abs(v).toFixed(2);
+const num=v=>v.toFixed(1), clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+const intercept=()=>model.a0-model.delta*(state.firms-model.minFirms);
+const demand=(q,a=intercept())=>a-model.b*q;
+const mr=(q,a=intercept())=>a-2*model.b*q;
+const mc=q=>model.c+2*model.d*q;
+const atc=q=>q>0?model.F/q+model.c+model.d*q:null;
+const totalCost=q=>model.F+model.c*q+model.d*q*q;
+const qtyForPrice=(p,a=intercept())=>Math.max(0,(a-p)/model.b);
+function optimum(a=intercept()){
+ const q=Math.max(0,(a-model.c)/(2*(model.b+model.d)));
+ const p=demand(q,a),cost=totalCost(q);
+ return {q,p,profit:p*q-cost,mc:mc(q),atc:atc(q)};
+}
+function chosen(){const q=qtyForPrice(state.price);return{q,p:state.price,cost:totalCost(q),revenue:state.price*q,profit:state.price*q-totalCost(q),atc:atc(q),mc:mc(q)}}
+const svgNS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},text){const e=document.createElementNS(svgNS,tag);for(const [key,val] of Object.entries(attrs))e.setAttribute(key,String(val));if(text!==undefined)e.textContent=String(text);return e;}
+const config={w:760,h:425,left:61,right:28,top:19,bottom:51,qMax:240,pMax:9};
+const sx=q=>config.left+q/config.qMax*(config.w-config.left-config.right);
+const sy=p=>config.h-config.bottom-p/config.pMax*(config.h-config.top-config.bottom);
+function line(parent,x1,y1,x2,y2,attr={}){parent.appendChild(el('line',{x1,y1,x2,y2,...attr}))}
+function text(parent,x,y,label,attrs={}){parent.appendChild(el('text',{x,y,...attrs},label))}
+function marker(parent,x,y,kind,color,size=5){let obj;
+ if(kind==='circle') obj=el('circle',{cx:x,cy:y,r:size,fill:'#fff',stroke:color,'stroke-width':2.5});
+ else if(kind==='diamond')obj=el('path',{d:`M ${x} ${y-size-1} L ${x+size+1} ${y} L ${x} ${y+size+1} L ${x-size-1} ${y} Z`,fill:'#fff',stroke:color,'stroke-width':2.5});
+ else if(kind==='square')obj=el('rect',{x:x-size,y:y-size,width:2*size,height:2*size,fill:'#fff',stroke:color,'stroke-width':2.4});
+ else obj=el('path',{d:`M ${x} ${y-size-1} L ${x+size+1} ${y+size+1} L ${x-size-1} ${y+size+1} Z`,fill:'#fff',stroke:color,'stroke-width':2.4});
+ parent.appendChild(obj);
+}
+function drawCurve(parent,fn,color,dash,kind){
+ const points=[];
+ for(let q=0;q<=config.qMax;q+=1){const y=fn(q);if(y>=0&&y<=config.pMax)points.push([sx(q),sy(y)]);else if(points.length) {if(points.length>1)parent.appendChild(el('path',{d:points.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' '),fill:'none',stroke:color,'stroke-width':3.2,'stroke-dasharray':dash||'none','stroke-linejoin':'round','stroke-linecap':'round'}));points.length=0;}}
+ if(points.length>1)parent.appendChild(el('path',{d:points.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' '),fill:'none',stroke:color,'stroke-width':3.2,'stroke-dasharray':dash||'none','stroke-linejoin':'round','stroke-linecap':'round'}));
+ for(const q of [30,70,110,150,190,230]){let y=fn(q);if(y>=0.2&&y<=8.9)marker(parent,sx(q),sy(y),kind,color,4.6)}
+}
+const defs={D:{name:'Demand (D)',color:'#245579',pattern:'',kind:'circle',note:'solid + circles'},MR:{name:'Marginal revenue (MR)',color:'#85364b',pattern:'11 7',kind:'diamond',note:'long dashes + diamonds'},MC:{name:'Marginal cost (MC)',color:'#1d6250',pattern:'2 7',kind:'square',note:'dots + squares'},ATC:{name:'Average total cost (ATC)',color:'#895e17',pattern:'13 5 3 5',kind:'triangle',note:'dash-dot + triangles'}};
+function paint(){const svg=$('coffee-plot');svg.replaceChildren();let a=intercept(),o=optimum(),u=chosen();
+ const grid=el('g');for(let p=0;p<=8;p+=2){line(grid,sx(0),sy(p),sx(240),sy(p),{stroke:'#e2e7eb','stroke-width':1});text(grid,sx(0)-12,sy(p)+4,'$'+p,{'text-anchor':'end',fill:'#344657','font-size':12.7,'font-weight':600});}
+ for(let q=0;q<=240;q+=40){line(grid,sx(q),sy(0),sx(q),sy(9),{stroke:'#edf0f2','stroke-width':1});text(grid,sx(q),sy(0)+22,String(q),{'text-anchor':'middle',fill:'#344657','font-size':12.7,'font-weight':600});}
+ svg.appendChild(grid);
+ const axes=el('g');line(axes,sx(0),sy(9),sx(0),sy(0),{stroke:'#304253','stroke-width':2});line(axes,sx(0),sy(0),sx(240),sy(0),{stroke:'#304253','stroke-width':2});text(axes,12,14,'Dollars / cup',{fill:'#24384a','font-size':13.5,'font-weight':800});text(axes,config.w-30,config.h-11,'Cups / day',{'text-anchor':'end',fill:'#24384a','font-size':13.5,'font-weight':800});svg.appendChild(axes);
+ const curves=el('g',{'data-group':'curves'});drawCurve(curves,q=>demand(q,a),defs.D.color,'',defs.D.kind);
+ if(state.showMR)drawCurve(curves,q=>mr(q,a),defs.MR.color,defs.MR.pattern,defs.MR.kind);
+ if(state.showMC)drawCurve(curves,mc,defs.MC.color,defs.MC.pattern,defs.MC.kind);
+ if(state.showATC)drawCurve(curves,atc,defs.ATC.color,defs.ATC.pattern,defs.ATC.kind);
+ svg.appendChild(curves);
+ const annotations=el('g');
+ const sameAsBest=state.showBest && Math.abs(u.q-o.q)<11 && Math.abs(u.p-o.p)<.16;
+ if(u.q<=config.qMax){let x=sx(u.q),y=sy(u.p);line(annotations,sx(0),y,x,y,{stroke:'#526575','stroke-width':1.7,'stroke-dasharray':'5 5'});line(annotations,x,sy(0),x,y,{stroke:'#526575','stroke-width':1.7,'stroke-dasharray':'5 5'});if(!sameAsBest){annotations.appendChild(el('circle',{cx:x,cy:y,r:9,fill:'#fff',stroke:'#263b4a','stroke-width':2.8}));annotations.appendChild(el('circle',{cx:x,cy:y,r:2.6,fill:'#263b4a'}));text(annotations,Math.min(x+12,config.w-125),y-13,u.q===0?'No sales':'Your price',{'font-size':12.5,'font-weight':800,fill:'#253847','paint-order':'stroke',stroke:'#fff','stroke-width':4});}}
+ if(state.showBest){
+  const x=sx(o.q),y=sy(o.mc);
+  line(annotations,x,sy(0),x,y,{stroke:'#162e43','stroke-width':1.65,'stroke-dasharray':'8 5'});
+  // Cross the MR/MC intersection, not the demand price.
+  line(annotations,x-8,y-8,x+8,y+8,{stroke:'#0c2639','stroke-width':3.5});line(annotations,x-8,y+8,x+8,y-8,{stroke:'#0c2639','stroke-width':3.5});
+  const yPrice=sy(o.p);
+  annotations.appendChild(el('rect',{x:sx(o.q)-4.5,y:yPrice-4.5,width:9,height:9,fill:'#fff',stroke:'#0c2639','stroke-width':2}));
+  text(annotations,Math.min(x+12,config.w-155),Math.max(y-14,28),'MR = MC',{'font-size':12.5,'font-weight':850,fill:'#162e43','paint-order':'stroke',stroke:'#fff','stroke-width':4});
+  text(annotations,Math.min(x+12,config.w-142),Math.max(yPrice-11,22),'Best price',{'font-size':12.2,'font-weight':800,fill:'#162e43','paint-order':'stroke',stroke:'#fff','stroke-width':4});
+ }
+ svg.appendChild(annotations);
+ const key=$('chart-key');key.replaceChildren();for(const id of ['D','MR','MC','ATC']){
+  if(id!=='D'&&!state['show'+id])continue;
+  const d=defs[id],item=document.createElement('span');item.className='key-item';const s=document.createElementNS(svgNS,'svg');s.setAttribute('viewBox','0 0 35 17');s.setAttribute('aria-hidden','true');s.appendChild(el('path',{d:'M 2 9 H 33',stroke:d.color,'stroke-width':2.8,'stroke-dasharray':d.pattern||'none'}));marker(s,17.5,9,d.kind,d.color,3.4);item.appendChild(s);const t=document.createElement('span');t.textContent=d.name+' · '+d.note;item.appendChild(t);key.appendChild(item);
+ }
+ const para=[];
+ if(u.q===0)para.push('At this posted price, no customers buy coffee. The shop still incurs fixed economic costs.');
+ para.push(`At ${priceFormat(state.price)} per cup, customers buy about ${num(u.q)} cups per day. Your daily economic profit is ${money(u.profit)}.`);
+ if(state.showMR)para.push('MR (long-dashed diamonds) falls faster than demand because selling extra cups requires lowering price.');
+ if(state.showMC)para.push(`MC (dotted squares) rises as capacity becomes busier; at your output MC is ${priceFormat(u.mc)}.`);
+ if(state.showATC)para.push(u.q>0?`ATC (dash-dot triangles) at your output is ${priceFormat(u.atc)}. ${u.p>=u.atc?'Price is at least as high as average cost.':'Price is below average total cost.'}`:'ATC is undefined at zero output.');
+ if(state.showBest)para.push(`The X marks MR = MC at about ${num(o.q)} cups. Go up to demand (the square) to read the best price, ${priceFormat(o.p)}.`);
+ $('chart-narrative').replaceChildren();const strong=document.createElement('strong');strong.textContent=state.showBest?'The best-output benchmark is visible':state.showATC?'Comparing price and costs':state.showMC&&state.showMR?'Where MR meets MC':state.showMR?'Marginal revenue added':'Demand and your price';const p=document.createElement('p');p.textContent=para.join(' ');$('chart-narrative').append(strong,p);
+ const rows=$('table-data');rows.replaceChildren();let sample=[['No production',0],['40 cups',40],['80 cups',80],['100 cups',100],['120 cups',120],['160 cups',160],['200 cups',200],['Your chosen Q',u.q],['Profit-max Q',o.q]].sort((x,y)=>x[1]-y[1]);
+ for(const [label,q] of sample){const tr=document.createElement('tr');const rowVals=[label,num(q),priceFormat(demand(q,a)),priceFormat(mr(q,a)),priceFormat(mc(q)),atc(q)==null?'n/a':priceFormat(atc(q))];rowVals.forEach((v,i)=>{const cell=document.createElement(i===0?'th':'td');if(i===0)cell.scope='row';cell.textContent=v;tr.appendChild(cell)});rows.appendChild(tr)}
+}
+function applyPrice(price){state.price=clamp(Math.round(price*20)/20,4.75,7.25);$('coffee-price').value=state.price.toFixed(2);$('price-number').value=state.price.toFixed(2)}
+function statusLine(){const n=state.firms,o=optimum();if(n===5)return 'Five nearby cafés now compete. Even at the best price, economic profit is approximately zero: the stylized long-run equilibrium.';return `With ${n} nearby cafés, the profit-maximizing shop earns ${money(o.profit)} per day. Positive economic profit can attract another café.`}
+function update(){const u=chosen(),o=optimum();$('price-output').textContent=priceFormat(state.price);
+ $('metric-cups').textContent=num(u.q);$('metric-revenue').textContent=money(u.revenue);$('metric-total-cost').textContent=money(u.cost);$('metric-profit').textContent=money(u.profit);
+ $('metric-profit').className='number '+(u.profit>0.01?'good':u.profit<-.01?'bad':'');
+ $('best-price').textContent=priceFormat(o.p);$('best-profit').textContent=money(o.profit);$('best-quantity').textContent=num(o.q)+' cups';
+ const stages=$('entry-stages');stages.replaceChildren();for(let n=2;n<=5;n++){const div=document.createElement('div');div.className='entry-stage'+(n===state.firms?' current':'');if(n===state.firms)div.setAttribute('aria-current','step');const bold=document.createElement('strong');bold.textContent=n;const label=document.createElement('span');label.textContent=(n===state.firms?'Now · ':'')+'rivals';div.append(bold,label);stages.appendChild(div)}
+ $('add-entrant').disabled=state.firms===5;$('long-run').disabled=state.firms===5;
+ const breakEven=Math.abs(o.profit)<0.02;
+ $('market-heading').textContent=breakEven?'Long-run zero economic profit':'Short-run economic profit';
+ $('market-explainer').textContent=breakEven?'At the best price, P = ATC = $5.50. Economic profit is zero, but P exceeds MC ($4.00): the shop retains some pricing power.':'Other cafés can enter because an optimized shop is profitable. Each entrant shifts your shop’s demand inward, reducing the best price and profit.';
+ const a=intercept();$('formulas').textContent=`Demand: P = ${a.toFixed(4)} − 0.015Q\nMarginal revenue: MR = ${a.toFixed(4)} − 0.030Q\nMarginal cost: MC = 2.50 + 0.015Q\nAverage total cost: ATC = 225/Q + 2.50 + 0.0075Q\nTotal economic cost: TC = 225 + 2.50Q + 0.0075Q²\nCups sold at your price: Q = max[0, (${a.toFixed(4)} − P)/0.015]`;
+ paint();}
+function setMessage(m){$('action-message').textContent=m}
+function redrawButtons(){
+ const buttons=[['toggle-mr','showMR','2.','MR'],['toggle-mc','showMC','3.','MC'],['toggle-atc','showATC','4.','ATC'],['toggle-best','showBest','5.','best output']];
+ for(const [id,key,num,label] of buttons){const element=$(id);element.setAttribute('aria-pressed',String(state[key]));element.textContent=num+' '+(state[key]?'Hide ':label==='best output'?'Mark ':'Add ')+label;}
+ const tip=state.showBest?'Step 5: The X is where MR meets MC. Read the best price above it on demand.':state.showATC?'Step 4: ATC includes fixed and variable economic costs. Compare the price with ATC.':state.showMC?'Step 3: MC rises slightly as producing extra cups becomes more costly.':state.showMR?'Step 2: MR lies below demand for a downward-sloping firm demand curve.':'Step 1: Demand slopes down because a higher coffee price generally means fewer cups sold.';$('build-tip').textContent=tip;
+}
+
+function resetView(){state.showMR=false;state.showMC=false;state.showATC=false;state.showBest=false;redrawButtons()}
+for(const [id,key] of [['toggle-mr','showMR'],['toggle-mc','showMC'],['toggle-atc','showATC'],['toggle-best','showBest']])$(id).addEventListener('click',()=>{state[key]=!state[key];if(key==='showBest'&&state.showBest){state.showMR=true;state.showMC=true;}if((key==='showMR'||key==='showMC')&&!state[key])state.showBest=false;redrawButtons();update()});
+$('chart-reset').addEventListener('click',()=>{resetView();update()});
+$('coffee-price').addEventListener('input',e=>{applyPrice(Number(e.target.value));update()});
+$('price-number').addEventListener('change',e=>{const v=Number(e.target.value);if(!Number.isFinite(v)||e.target.value===''){applyPrice(state.price);setMessage('Enter a coffee price between $4.75 and $7.25.');return}applyPrice(v);update()});
+$('optimal-price').addEventListener('click',()=>{applyPrice(optimum().p);update();setMessage(`The price is now ${priceFormat(state.price)}—the nearest 5¢ to the profit-maximizing price. The best-price benchmark uses the exact calculated optimum.`)});
+function entrant(){if(state.firms===5)return;const previous=optimum();state.firms++;const current=optimum();applyPrice(current.p);update();setMessage(`A new café opened. The best price falls from ${priceFormat(previous.p)} to ${priceFormat(current.p)}; maximum daily profit falls from ${money(previous.profit)} to ${money(current.profit)}. Your shop has adjusted its price to the new best level.`)}
+$('add-entrant').addEventListener('click',entrant);
+$('long-run').addEventListener('click',()=>{state.firms=5;applyPrice(optimum().p);update();setMessage('At five nearby cafés, the best price is $5.50, output is 100 cups/day, and economic profit is $0.00. Price still exceeds marginal cost ($4.00).')});
+function resetMarket(){state.firms=2;applyPrice(6.25);resetView();update();setMessage('Market reset: two nearby cafés and strong demand. Start with demand alone, or add MR, MC, and ATC as needed.')}
+$('reset-market').addEventListener('click',resetMarket);
+function resultsText(){const x=chosen(),o=optimum();return [
+ 'ECO 201 — Coffee Shop Competition',
+ 'Nearby competing cafés: '+state.firms,
+ 'My price per cup: '+priceFormat(state.price),
+ 'Daily cups sold: '+num(x.q),
+ 'Daily revenue: '+money(x.revenue),
+ 'Daily economic cost: '+money(x.cost),
+ 'Daily economic profit: '+money(x.profit),
+ 'Best price in this market: '+priceFormat(o.p),
+ 'Best daily economic profit: '+money(o.profit),
+ 'Reflection: Explain what happens to your shop’s demand and profit when a new café opens.'
+ ].join('\n')}
+$('copy-results').addEventListener('click',async()=>{
+ const data=resultsText(),feedback=$('copy-feedback');
+ try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error('Clipboard not available');await navigator.clipboard.writeText(data);feedback.textContent='Results copied. You can paste them into a Canvas reflection.'}
+ catch(err){const textArea=document.createElement('textarea');textArea.value=data;textArea.setAttribute('aria-label','Your results text to copy manually');textArea.style.width='100%';textArea.rows=10;feedback.replaceChildren(document.createTextNode('Direct copying is unavailable in this browser. Select and copy the text below: '),textArea);textArea.focus();textArea.select()}
+});
+$('print-results').addEventListener('click',()=>window.print());
+const tasks=[
+ {title:'Find a profitable price',prompt:'With two nearby cafés, set your price so your shop earns at least $125/day in economic profit.',check:()=>state.firms===2&&chosen().profit>=125,good:'Yes. A differentiated firm can earn positive economic profit in the short run.',bad:'With two rivals nearby, try a price near $6.15. Look for at least $125 in daily economic profit.'},
+ {title:'Watch entry reduce profit',prompt:'Let exactly two more cafés open, bringing the total nearby rivals to four. Set the best price and observe how much maximum daily profit remains (about $40).',check:()=>state.firms===4&&chosen().profit>=35&&chosen().profit<=45,good:'Correct. Entry reduces this shop’s demand and best attainable profit, even when it adjusts its price.',bad:'Bring the nearby rival count to four and choose the most profitable price. Look for roughly $40 in daily economic profit.'},
+ {title:'Find the long-run equilibrium',prompt:'Move to five neighboring cafés. Choose the price that produces approximately zero economic profit while the shop still sells coffee.',check:()=>state.firms===5&&chosen().q>0&&Math.abs(chosen().profit)<2&&state.price>chosen().mc,good:'Exactly. Zero economic profit does not mean the shop charges marginal cost. Here P = ATC = $5.50, but MC = $4.00.',bad:'At five nearby rivals, choose the price near $5.50. The shop should sell coffee, break even economically, and still charge more than MC.'}
+];
+function showTask(){const t=tasks[state.task];$('challenge-status').textContent=`Challenge ${state.task+1} of ${tasks.length}`;$('task-title').textContent=t.title;$('task-prompt').textContent=t.prompt;$('challenge-feedback').textContent='';$('challenge-feedback').className='feedback';$('next-task').hidden=true;$('check-answer').disabled=false;state.passed=false;}
+$('check-answer').addEventListener('click',()=>{const t=tasks[state.task],pass=t.check();const f=$('challenge-feedback');f.textContent=pass?t.good:t.bad;f.className='feedback '+(pass?'good':'bad');if(pass){state.passed=true;$('check-answer').disabled=true;$('next-task').hidden=state.task===tasks.length-1;if(state.task===tasks.length-1)f.textContent+=' All three challenges complete.';}});
+$('next-task').addEventListener('click',()=>{if(!state.passed||state.task>=tasks.length-1)return;state.task++;showTask()});
+for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{state.mode=b.dataset.mode;for(const m of document.querySelectorAll('[data-mode]'))m.setAttribute('aria-pressed',String(m===b));for(const panel of document.querySelectorAll('[data-mode-panel]'))panel.hidden=panel.dataset.modePanel!==state.mode;if(state.mode==='challenge'){state.task=0;showTask();resetMarket()} });
+applyPrice(state.price);redrawButtons();update();setMessage(statusLine());
+// Pure calculation helpers are intentionally exposed for instructor verification, not as a grading API.
+window.ECO201CoffeeModel=Object.freeze({parameters:Object.freeze({...model}),demand:(q,n)=>model.a0-model.delta*(n-2)-model.b*q,quantity:(p,n)=>Math.max(0,(model.a0-model.delta*(n-2)-p)/model.b),mr:(q,n)=>model.a0-model.delta*(n-2)-2*model.b*q,mc,atc,totalCost,optimumAt:n=>optimum(model.a0-model.delta*(n-2))});
+})();
+</script>
+</body></html>

@@ -1,0 +1,263 @@
+{
+  "semester": "Fall 2026",
+  "owner": "BluehatTom",
+  "repository": "ECO201FINAL",
+  "sourceCommits": {
+    "ECO201": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+    "SimTests": "a5959240c5c934eb41f4a35f8819f9095bebb23e"
+  },
+  "apps": [
+    {
+      "id": "supply",
+      "repo": "SimTests",
+      "source_path": "supply_demand_explorer (2).html",
+      "source_commit": "a5959240c5c934eb41f4a35f8819f9095bebb23e",
+      "destination_path": "supply_demand_explorer (2).html",
+      "chapter": "Chapters 3 and 5",
+      "title": "Supply & Demand Explorer",
+      "topics": "Demand and supply shifters, equilibrium, shortages, surpluses, market equations, and elasticity calculations.",
+      "supplementary": false
+    },
+    {
+      "id": "chips",
+      "repo": "ECO201",
+      "source_path": "eco201_ai_chip_supply_demand_timeline.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "eco201_ai_chip_supply_demand_timeline.html",
+      "chapter": "Chapter 3",
+      "title": "AI Chip Market: Supply & Demand Timeline",
+      "topics": "Demand and supply shifts, equilibrium price and quantity, and an illustrative AI accelerator market timeline with projections.",
+      "supplementary": false
+    },
+    {
+      "id": "pizza",
+      "repo": "SimTests",
+      "source_path": "pizza_shop_production_function_lab.html",
+      "source_commit": "a5959240c5c934eb41f4a35f8819f9095bebb23e",
+      "destination_path": "pizza_shop_production_function_lab.html",
+      "chapter": "Chapter 7",
+      "title": "Pizza Shop Production Function Lab",
+      "topics": "Total, marginal, and average product; diminishing marginal returns; inputs, production costs, and the Pizza Rush game.",
+      "supplementary": false
+    },
+    {
+      "id": "cost",
+      "repo": "SimTests",
+      "source_path": "cost_curve_explorer-2.html",
+      "source_commit": "a5959240c5c934eb41f4a35f8819f9095bebb23e",
+      "destination_path": "cost_curve_explorer-2.html",
+      "chapter": "Chapter 7",
+      "title": "Cost Curve Explorer",
+      "topics": "Average total cost, average variable cost, marginal cost, and the intersections of cost curves.",
+      "supplementary": false
+    },
+    {
+      "id": "total",
+      "repo": "SimTests",
+      "source_path": "total-cost-revenue-profit-interactive-download-3.html",
+      "source_commit": "a5959240c5c934eb41f4a35f8819f9095bebb23e",
+      "destination_path": "total-cost-revenue-profit-interactive-download-3.html",
+      "chapter": "Chapter 7",
+      "title": "Total Cost, Revenue & Profit",
+      "topics": "Fixed and variable costs, total cost, total revenue, profit, and how output changes their relationship.",
+      "supplementary": false
+    },
+    {
+      "id": "profitmax",
+      "repo": "SimTests",
+      "source_path": "profit_maximization_market_price_costs.html",
+      "source_commit": "a5959240c5c934eb41f4a35f8819f9095bebb23e",
+      "destination_path": "profit_maximization_market_price_costs.html",
+      "chapter": "Chapter 8",
+      "title": "Profit Maximization: Market Price, Costs & Output",
+      "topics": "Price-taking firms, marginal revenue, marginal cost, and profit-maximizing output.",
+      "supplementary": false
+    },
+    {
+      "id": "breakeven",
+      "repo": "SimTests",
+      "source_path": "profit_break_even_loss_explorer.html",
+      "source_commit": "a5959240c5c934eb41f4a35f8819f9095bebb23e",
+      "destination_path": "profit_break_even_loss_explorer.html",
+      "chapter": "Chapter 8",
+      "title": "Profit, Break-Even & Loss Explorer",
+      "topics": "Compare market price and average total cost to identify economic profit, break-even, and loss.",
+      "supplementary": false
+    },
+    {
+      "id": "shutdown",
+      "repo": "SimTests",
+      "source_path": "shutdown_point_explorer.html",
+      "source_commit": "a5959240c5c934eb41f4a35f8819f9095bebb23e",
+      "destination_path": "shutdown_point_explorer.html",
+      "chapter": "Chapter 8",
+      "title": "Shutdown Point Explorer",
+      "topics": "Short-run shutdown decisions, average variable cost, fixed costs, and operating at a loss.",
+      "supplementary": false
+    },
+    {
+      "id": "longrun",
+      "repo": "SimTests",
+      "source_path": "long_run_industry_adjustment_explorer.html",
+      "source_commit": "a5959240c5c934eb41f4a35f8819f9095bebb23e",
+      "destination_path": "long_run_industry_adjustment_explorer.html",
+      "chapter": "Chapter 8",
+      "title": "Long-Run Industry Adjustment Explorer",
+      "topics": "Entry and exit, demand shifts, and constant-, increasing-, and decreasing-cost industries.",
+      "supplementary": false
+    },
+    {
+      "id": "monopoly",
+      "repo": "ECO201",
+      "source_path": "chapter-09-monopoly.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "chapter-09-monopoly.html",
+      "chapter": "Chapter 9",
+      "title": "Monopoly Pricing & Deadweight Loss",
+      "topics": "Marginal revenue, marginal cost, profit-maximizing output and price, efficiency, and deadweight loss.",
+      "supplementary": false
+    },
+    {
+      "id": "discrimination",
+      "repo": "ECO201",
+      "source_path": "chapter-09-price-discrimination.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "chapter-09-price-discrimination.html",
+      "chapter": "Chapter 9",
+      "title": "Concert Ticket Price Discrimination",
+      "topics": "Uniform versus segment-based pricing, demand, marginal revenue, profit, and consumer surplus.",
+      "supplementary": false
+    },
+    {
+      "id": "coffee",
+      "repo": "ECO201",
+      "source_path": "chapter-10-coffee-shop.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "chapter-10-coffee-shop.html",
+      "chapter": "Chapter 10",
+      "title": "Coffee Shop Competition",
+      "topics": "Product differentiation, firm demand, marginal revenue and cost, short-run profits, and long-run entry.",
+      "supplementary": false
+    },
+    {
+      "id": "oligopoly",
+      "repo": "ECO201",
+      "source_path": "chapter-10-oligopoly.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "chapter-10-oligopoly.html",
+      "chapter": "Chapter 10",
+      "title": "Oligopoly Pricing Wars",
+      "topics": "Strategic interdependence, payoff matrices, dominant strategies, the prisoner's dilemma, and Nash equilibrium.",
+      "supplementary": false
+    },
+    {
+      "id": "merger",
+      "repo": "ECO201",
+      "source_path": "chapter-11-merger.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "chapter-11-merger.html",
+      "chapter": "Chapter 11",
+      "title": "Merger & Market Concentration",
+      "topics": "Market shares, the Herfindahl-Hirschman Index (HHI), mergers, concentration, and antitrust screening.",
+      "supplementary": false
+    },
+    {
+      "id": "regulation",
+      "repo": "ECO201",
+      "source_path": "chapter-11-natural-monopoly.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "chapter-11-natural-monopoly.html",
+      "chapter": "Chapter 11",
+      "title": "Regulate a Natural Monopoly",
+      "topics": "Natural monopoly, unregulated pricing, marginal-cost and average-cost pricing, and price caps.",
+      "supplementary": false
+    },
+    {
+      "id": "externalities",
+      "repo": "ECO201",
+      "source_path": "ECO201_Externalities_Public_Goods_Lab ch 12 13 (2).html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "ECO201_Externalities_Public_Goods_Lab ch 12 13 (2).html",
+      "chapter": "Chapters 12–13",
+      "title": "Externalities & Public Goods Policy Lab",
+      "topics": "Pollution, negative externalities, market versus socially efficient output, corrective policy, public goods, and free riding.",
+      "supplementary": false
+    },
+    {
+      "id": "uncertainty",
+      "repo": "ECO201",
+      "source_path": "Chapter16/ECO201_Chapter16_Interactive_Lab.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "Chapter16/ECO201_Chapter16_Interactive_Lab.html",
+      "chapter": "Chapter 16",
+      "title": "Uncertainty and Information",
+      "topics": "Asymmetric information, uncertain product quality, used-car markets, trust signals, adverse selection, insurance, and break-even premiums.",
+      "supplementary": false
+    },
+    {
+      "id": "comparative",
+      "repo": "ECO201",
+      "source_path": "Chapter19/comparative-advantage-trade-lab.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "Chapter19/comparative-advantage-trade-lab.html",
+      "chapter": "Chapter 19",
+      "title": "Comparative Advantage & Trade Lab",
+      "topics": "Absolute and comparative advantage, opportunity cost, production possibilities, specialization, and gains from trade.",
+      "supplementary": false
+    },
+    {
+      "id": "tariffs",
+      "repo": "ECO201",
+      "source_path": "Chapter20/tariffs-and-trade-simulator.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "Chapter20/tariffs-and-trade-simulator.html",
+      "chapter": "Chapter 20",
+      "title": "Tariffs and Trade Simulator",
+      "topics": "Free trade versus tariffs, domestic prices, production, consumption, imports, government revenue, and deadweight loss.",
+      "supplementary": false
+    },
+    {
+      "id": "showdown",
+      "repo": "ECO201",
+      "source_path": "Chapter20/trade-policy-showdown-game.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "Chapter20/trade-policy-showdown-game.html",
+      "chapter": "Chapter 20",
+      "title": "Trade Policy Showdown",
+      "topics": "Classroom team game on tariffs, quotas, employment, safety, national security, and policy trade-offs.",
+      "supplementary": false
+    },
+    {
+      "id": "arena",
+      "repo": "ECO201",
+      "source_path": "Chapter20/world-trade-arena.html",
+      "source_commit": "e95967c6cd82b1bbe27cec78baba7fdd8108473a",
+      "destination_path": "Chapter20/world-trade-arena.html",
+      "chapter": "Chapter 20",
+      "title": "World Trade Arena: Alliances & Tariff Wars",
+      "topics": "World-map strategy game: trade agreements, alliances, tariffs, retaliation, negotiations, and economic outcomes.",
+      "supplementary": false
+    },
+    {
+      "id": "toolkit",
+      "repo": "SimTests",
+      "source_path": "ECO201_Interactive_Toolkit.html",
+      "source_commit": "a5959240c5c934eb41f4a35f8819f9095bebb23e",
+      "destination_path": "ECO201_Interactive_Toolkit.html",
+      "chapter": "Supplementary",
+      "title": "Earlier Combined Microeconomics Toolkit",
+      "topics": "Earlier collection of overlapping economics activities and a design-thinking user-testing simulator.",
+      "supplementary": true
+    }
+  ],
+  "theme": {
+    "sources": [
+      "https://miamioh.edu/brand/style/",
+      "https://miamioh.edu/brand/style/typography.html"
+    ],
+    "primary": "#C41230",
+    "secondary": "#AD102A",
+    "background": "#FAF9F7",
+    "note": "Theme is an instructional implementation, not formal University Communications and Marketing approval. Official logo artwork and licensed web fonts were not provided."
+  }
+}
