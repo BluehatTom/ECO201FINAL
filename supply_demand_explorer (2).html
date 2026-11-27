@@ -263,9 +263,9 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       <p class="small"><strong>a</strong> = demand quantity intercept; <strong>b</strong> = demand quantity response to a $1 price change; <strong>c</strong> = supply quantity intercept; <strong>d</strong> = supply quantity response to a $1 price change.</p>
       <div class="calc-grid">
         <div class="control"><label class="label" for="calcA">Demand a</label><input id="calcA" class="wide-input" type="number" value="100" step="1" required></div>
-        <div class="control"><label class="label" for="calcB">Demand b</label><input id="calcB" class="wide-input" type="number" value="2" min="0.0001" step="0.1" required></div>
+        <div class="control"><label class="label" for="calcB">Demand b</label><input id="calcB" class="wide-input" type="number" value="2" min="0.0001" step="any" required></div>
         <div class="control"><label class="label" for="calcC">Supply c</label><input id="calcC" class="wide-input" type="number" value="20" step="1" required></div>
-        <div class="control"><label class="label" for="calcD">Supply d</label><input id="calcD" class="wide-input" type="number" value="2" min="0.0001" step="0.1" required></div>
+        <div class="control"><label class="label" for="calcD">Supply d</label><input id="calcD" class="wide-input" type="number" value="2" min="0.0001" step="any" required></div>
         <div class="control"><label class="label" for="calcPrice">Optional test price</label><input id="calcPrice" class="wide-input" type="number" value="20" min="0" step="1"></div>
       </div>
       <div class="button-row" style="margin-top:10px"><button type="submit">Calculate &amp; graph</button><button id="calcReset" type="button">Reset</button></div>
@@ -429,11 +429,11 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   function addTestPrice(svg,P,Qd,Qs,scale){
     const y=scale.y(P);
     svg.appendChild(svgEl('line',{x1:scale.L,y1:y,x2:scale.R,y2:y,stroke:'#8a6d1d','stroke-width':'3','stroke-dasharray':'8 5'}));
-    svg.appendChild(svgEl('text',{x:scale.R-5,y:y-7,'text-anchor':'end',fill:'#8a6d1d','font-size':'13','font-weight':'700'},'Test price '+P.toFixed(0)));
+    svg.appendChild(svgEl('text',{x:scale.R-5,y:y-7,'text-anchor':'end',fill:'#8a6d1d','font-size':'13','font-weight':'700'},'Test price '+Number(P.toPrecision(6)).toString()));
     svg.appendChild(svgEl('circle',{cx:scale.x(Qd),cy:y,r:'6',fill:'#9b2c2c'}));
     svg.appendChild(svgEl('circle',{cx:scale.x(Qs),cy:y,r:'6',fill:'#2b7a4b'}));
-    svg.appendChild(svgEl('text',{x:scale.x(Qd),y:y+19,'text-anchor':'middle',fill:'#9b2c2c','font-size':'12','font-weight':'700'},'Qd '+Qd.toFixed(0)));
-    svg.appendChild(svgEl('text',{x:scale.x(Qs),y:y-11,'text-anchor':'middle',fill:'#2b7a4b','font-size':'12','font-weight':'700'},'Qs '+Qs.toFixed(0)));
+    svg.appendChild(svgEl('text',{x:scale.x(Qd),y:y+19,'text-anchor':'middle',fill:'#9b2c2c','font-size':'12','font-weight':'700'},'Qd '+Number(Qd.toPrecision(6)).toString()));
+    svg.appendChild(svgEl('text',{x:scale.x(Qs),y:y-11,'text-anchor':'middle',fill:'#2b7a4b','font-size':'12','font-weight':'700'},'Qs '+Number(Qs.toPrecision(6)).toString()));
     const x1=scale.x(Math.min(Qd,Qs)),x2=scale.x(Math.max(Qd,Qs));
     svg.appendChild(svgEl('line',{x1:x1,y1:y,x2:x2,y2:y,stroke:'#8a6d1d','stroke-width':'8','stroke-opacity':'.22'}));
   }
@@ -548,7 +548,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     }
   }
 
-  const elasticityName=v=>!Number.isFinite(v)?'Not defined':Math.abs(v-1)<0.03?'Unit elastic':v>1?'Elastic':'Inelastic';
+  const elasticityName=v=>!Number.isFinite(v)?'Not defined':Math.abs(v-1)<0.005?'Approximately unit elastic':v>1?'Elastic':'Inelastic';
   const directionText=(a,b)=>Math.abs(a-b)<0.01?'does not change':b>a?'rises':'falls';
 
   // Curve shifter
@@ -559,7 +559,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
 
   document.querySelectorAll('[data-factor]').forEach(btn=>btn.addEventListener('click',()=>{
     factor=btn.dataset.factor;
-    document.querySelectorAll('[data-factor]').forEach(b=>b.classList.toggle('active',b===btn));
+    document.querySelectorAll('[data-factor]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});
     byId('incomeTypeBox').classList.toggle('hidden',factor!=='income');
     renderShift();
   }));
@@ -629,7 +629,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     const D=v=>Math.max(0,A-b*v),S=v=>Math.max(0,C+d*v),hasTest=Number.isFinite(testP),qd=hasTest?D(testP):null,qs=hasTest?S(testP):null;
     const gap=hasTest?Math.abs(qd-qs):null,state=!hasTest?'No test price':qd>qs+.000001?'Shortage':qs>qd+.000001?'Surplus':qd===0&&qs===0?'No trade (both quantities are zero)':'Market clears';
     const eqText=interior?'Equilibrium price '+p.toFixed(2)+', quantity '+q.toFixed(2)+'.':p<0?'No positive interior equilibrium. The unconstrained linear intersection has a negative price; the nonnegative-price model does not predict a positive market-clearing price. At zero price, compare the nonnegative demand and supply quantities to determine whether there is excess supply or zero trade.':'No positive interior equilibrium. The unconstrained linear intersection has a nonpositive quantity. At nonnegative prices, a zero-trade outcome may occur.';
-    const testText=hasTest?'At price '+testP.toFixed(2)+': Qd = '+qd.toFixed(2)+', Qs = '+qs.toFixed(2)+'. '+state+((state==='Shortage'||state==='Surplus')?' of '+gap.toFixed(2)+' units':'')+'.':'Enter a test price to compare quantities demanded and supplied.';
+    const testText=hasTest?'At price '+testP.toFixed(2)+': Qd = '+qNumber(d.toPrecision(8)).toString()+', Qs = '+qs.toFixed(2)+'. '+state+((state==='Shortage'||state==='Surplus')?' of '+gap.toFixed(2)+' units':'')+'.':'Enter a test price to compare quantities demanded and supplied.';
     const maxP=Math.max(10,hasTest?testP*1.15:0,interior?p*1.4:0,A>0?A/b*1.05:0,C<0?-C/d*1.05:0);
     const maxQ=Math.max(10,D(0),S(maxP),interior?q:0,hasTest?qd:0,hasTest?qs:0)*1.12;
     return {p,q,interior,D,S,hasTest,qd,qs,state,gap,eqText,testText,maxP,maxQ};
@@ -648,7 +648,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     const err=byId('customError');
     if([a,b,c,d,ds,ss,testP].some(v=>!Number.isFinite(v))||b<.0001||d<.0001||testP<0){err.textContent='Enter finite numbers (magnitude at most 1,000,000), response coefficients of at least 0.0001 and a nonnegative test price.';clearMarket('customGraph',['customSummary','customTest','customElasticity'],err.textContent);return;}
     err.textContent='';const A=a+ds,C=c+ss,m=marketResult(A,b,C,d,testP);paintMarket('customGraph',m,testP);
-    byId('customSummary').innerHTML='<strong>Market result</strong><p>'+m.eqText+'</p><p class="small">Qd = max(0, '+A.toFixed(2)+' − '+b.toFixed(2)+'P)<br>Qs = max(0, '+C.toFixed(2)+' + '+d.toFixed(2)+'P)</p>';
+    byId('customSummary').innerHTML='<strong>Market result</strong><p>'+m.eqText+'</p><p class="small">Qd = max(0, '+A.toFixed(2)+' − '+Number(b.toPrecision(8)).toString()+'P)<br>Qs = max(0, '+C.toFixed(2)+' + '+Number(d.toPrecision(8)).toString()+'P)</p>';
     const ed=m.qd>0?b*testP/m.qd:NaN,es=m.qs>0?d*testP/m.qs:NaN;
     byId('customTest').innerHTML='<strong>Test price</strong><p>'+m.testText+'</p><p class="small">Demand elasticity: '+fmtNum(ed)+'; supply elasticity: '+fmtNum(es)+'.</p>';
     const E=m.interior?b*m.p/m.q:NaN,F=m.interior?d*m.p/m.q:NaN;
@@ -666,8 +666,8 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     err.textContent='';const m=marketResult(a,b,c,d,testP);paintMarket('calcGraph',m,testP);
     byId('calcEquilibrium').innerHTML='<strong>Market result</strong><p>'+m.eqText+'</p>';
     byId('calcPriceResult').textContent=m.testText;
-    byId('calcEquations').innerHTML='Qd = max(0, '+a.toFixed(2)+' − '+b.toFixed(2)+'P)<br>Qs = max(0, '+c.toFixed(2)+' + '+d.toFixed(2)+'P)';
-    byId('calcMath').innerHTML='Unconstrained linear intersection:<br>P* = ('+a.toFixed(2)+' − '+c.toFixed(2)+') ÷ ('+b.toFixed(2)+' + '+d.toFixed(2)+') = <strong>'+m.p.toFixed(2)+'</strong><br>Q* = '+a.toFixed(2)+' − '+b.toFixed(2)+' × P* = <strong>'+m.q.toFixed(2)+'</strong><br>'+m.eqText;
+    byId('calcEquations').innerHTML='Qd = max(0, '+a.toFixed(2)+' − '+Number(b.toPrecision(8)).toString()+'P)<br>Qs = max(0, '+c.toFixed(2)+' + '+Number(d.toPrecision(8)).toString()+'P)';
+    byId('calcMath').innerHTML='Unconstrained linear intersection:<br>P* = ('+a.toFixed(2)+' − '+c.toFixed(2)+') ÷ ('+Number(b.toPrecision(8)).toString()+' + '+Number(d.toPrecision(8)).toString()+') = <strong>'+m.p.toFixed(2)+'</strong><br>Q* = '+a.toFixed(2)+' − '+Number(b.toPrecision(8)).toString()+' × P* = <strong>'+m.q.toFixed(2)+'</strong><br>'+m.eqText;
   }
   // Elasticity calculator: midpoint method
   let elasticMode=null;
@@ -710,7 +710,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   function classifyElasticMagnitude(v){
     const a=Math.abs(v);
     if(!Number.isFinite(a))return 'Not defined';
-    if(Math.abs(a-1)<0.005)return 'Unit elastic';
+    if(Math.abs(a-1)<0.005)return 'Approximately unit elastic';
     return a>1?'Elastic':'Inelastic';
   }
 
@@ -772,7 +772,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       interpretation=Number.isFinite(e)?'A 1% change in price is associated with about a '+absE.toFixed(2)+'% change in quantity supplied over this interval. Supply is '+classification.toLowerCase()+'.':'';
     }else if(elasticMode==='cross'){
       if(!Number.isFinite(e)){classification='Not defined';}
-      else if(Math.abs(e)<0.05){classification='Very weak / approximately unrelated';}
+      else if(e===0){classification='No measured cross-price response';} else if(Math.abs(e)<0.05){classification=e>0?'Weak substitutes':'Weak complements';}
       else if(e>0){classification='Substitutes';}
       else{classification='Complements';}
       interpretation=Number.isFinite(e)?(e>0?'The positive sign means demand for this good moves in the same direction as the other good’s price, which is consistent with substitutes.':e<0?'The negative sign means demand for this good moves opposite the other good’s price, which is consistent with complements.':'The value is near zero, suggesting little relationship in this example.'):'';
@@ -782,7 +782,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       else if(e>1){classification='Normal good; income elastic (often called a luxury)';} else if(e===1){classification='Normal good; unit income elasticity';}
       else if(e>0){classification='Normal good; income inelastic (often called a necessity)';}
       else{classification='No measured income response';}
-      interpretation=Number.isFinite(e)?(e<0?'Demand falls as income rises, indicating an inferior good.':e>1?'Demand changes by a larger percentage than income, indicating an income-elastic normal good.':e>0?'Demand rises with income, but by a smaller percentage, indicating an income-inelastic normal good.':'Demand shows essentially no response to income in this example.'):'';
+      interpretation=Number.isFinite(e)?(e<0?'Demand falls as income rises, indicating an inferior good.':e>1?'Demand changes by a larger percentage than income, indicating an income-elastic normal good.':e===1?'Demand and income increase by the same percentage, indicating unit income elasticity.':e>0?'Demand rises with income, but by a smaller percentage, indicating an income-inelastic normal good.':'Demand shows essentially no response to income in this example.'):'';
     }
 
     if((elasticMode==='ped'&&e>0)||(elasticMode==='pes'&&e<0)){classification='Unexpected sign for an ordinary own-price curve';interpretation='These observations do not identify a movement along a conventional demand or supply curve. Other market factors may have changed.';} const shownElasticity=elasticMode==='ped'?absE:e;

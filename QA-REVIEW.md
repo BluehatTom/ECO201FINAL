@@ -1,0 +1,57 @@
+# ECO 201 Final — Economic accuracy and accessibility review
+Review date: November 27, 2026. Course: OpenStax Principles of Microeconomics 3e. Scope: 25 standalone learning labs, chapter menu, supplementary launcher. Models are illustrative unless expressly identified as sourced observations.
+
+## Per-lab findings and changes
+| Chapter / application | Reviewed formulas, assumptions and chart behavior | Status |
+|---|---|---|
+| 1 — Scarcity and Resource Allocation | Fixed 12-resource budget; declining marginal benefits; checked all feasible allocations in three scenarios against independent marginal-benefit sorting. Feasibility and optimization distinguished. | New; checked |
+| 1 — Circular Flow | Wages=hours × wage; spending=quantity × price; household and firm net cash flows cancel. Spending need not equal wages; net cash flow is not firm profit. Lending, taxes and other markets excluded. | New; checked |
+| 2 — Budget Constraint | PxX+PyY≤I; intercepts I/P; slope −Px/Py. Current/reference boundaries, affordability and numeric table use same equations. | New; checked |
+| 2 — Production Possibilities Frontier | Y=B[1−(X/A)²]; marginal opportunity cost 2BX/A²; classify feasible points inside/on frontier. Resource and productivity scenarios. Productive efficiency is not necessarily allocative efficiency. | New; checked |
+| 3, 5 — Supply & Demand Explorer | Qd=max(0,A−bP), Qs=max(0,C+dP); interior P*=(A−C)/(b+d); midpoint elasticity. Input validation, zero denominator, unusual elasticity signs, nonpositive intersections, graph scaling, optional test price, tab keyboard controls and dynamic SVG labels repaired. | Corrected |
+| 3 — AI Chip Market | Linear intersections from illustrative shifts; modeled price per chip and chips per quarter, not stock prices or actual transaction observations. Historical evidence checked against NVIDIA, TSMC, TrendForce and Epoch AI. 2028 hypothetical. | Corrected |
+| 7 — Pizza production | TP from labor-capital scaling with materials cap; MP=ΔTP/ΔL; AP=TP/L; TVC=wage×labor+ingredient×output; TC=FC+TVC; MC=ΔTC/ΔQ. Exclude dominated production points; discrete minima approximate rather than calculus intersections. Selected run mode exposed. | Reviewed |
+| 7 — Cost Curve Explorer | AVC=a−bQ+cQ²; TC=F+Q×AVC; MC=a−2bQ+3cQ²; ATC=TC/Q. Constrain b²≤3ac for nonnegative MC; find continuous minima, including when outside plotted domain. | Corrected |
+| 7 — Total Cost, Revenue & Profit | Replaced hand-drawn curves with TR=PQ; TC=187.50+1.875Q+0.0625Q²; π=TR−TC. At P=$10 roots are Q=30,100; profit at Q=60 is $75; maximum at Q=65. | Rebuilt |
+| 8 — Profit Maximization | Replace nearest-MC rule with consistent cost model, rising-branch MR=MC optimum and comparison with Q=0. | Rebuilt |
+| 8 — Profit/Break-Even/Loss | AVC=3.60+s+0.0005(Q−40)²; TC=72+Q×AVC; MC=3.60+s+0.0005(3Q²−160Q+1600); ATC=TC/Q. At s=0, min AVC=$3.60 at Q=40; min ATC=$5 at Q=60. | Rebuilt |
+| 8 — Shutdown | Below min AVC shut down; at min AVC indifferent; above it operate at rising MC solution. Fixed short-run loss=$72 at zero output; averages undefined there. | Rebuilt |
+| 8 — Long-Run Industry Adjustment | Initial D1=10−.08Q, S1=2+.08Q, Q=50/P=$6. Exact intersections for shifted demand and three LRS slopes. Clip lines at bounds; equilibrium comparison table. | Corrected |
+| 9 — Monopoly | P=a−2Q, MR=a−4Q, MC=c+Q; Qefficient=(a−c)/3, Qmonopoly=(a−c)/5, DWL=1.5(Q−Qefficient)². Fixed cost sunk; small positive DWL retained. | Reviewed/corrected |
+| 9 — Concert Ticket Price Discrimination | MC=$20; fixed cost=$200; one-price optimum ~$46.43; separate prices $55, $40. Segment demand clipped at zero. Constant MC, separable groups and no resale assumed. | Checked |
+| 10 — Coffee Shop Competition | P=a−.015Q; MC=2.50+.015Q; TC=225+2.50Q+.0075Q². Entry shifts demand. At five cafés Q=100, P=ATC=$5.50, MC=$4, economic profit zero. | Checked |
+| 10 — Oligopoly | Payoff pairs (80,80), (20,110), (110,20), (45,45). Cutting strictly dominant in one round; mutual cutting one-round Nash equilibrium; repeated incentives may differ. | Checked |
+| 11 — Merger and HHI | Shares total 100%; HHI=sum of squares; ΔHHI=2s1s2. Structural screen: post HHI>1800 and change>100, or merged share>30% and change>100. Screening is not legal conclusion. | Checked |
+| 11 — Natural Monopoly | P=100−1.5Q, MC=$20, FC=$600. Monopoly MR=MC; efficient MC price; high-output AC solution breaks even. Service obligation/subsidy assumption clarified. | Checked |
+| 12–13 — Externalities and Public Goods | D=100−Q, S=20+Q, Qmarket=40; social/policy Q=40±effect/2; DWL=(Qpolicy−Qsocial)². Contributor pays 4 and adds 3 to each: free riding individually attractive, both contribute socially efficient. | Checked |
+| 16 — Uncertainty and Information | Expected claims=sum(group count × probability); payout=(claim−deductible)×(1−coinsurance), nonnegative; claims-only break-even premium=expected insurer claims cost/covered. Admin costs excluded. | Checked |
+| 19 — Comparative Advantage | Linear PPF, opportunity cost B/A, lower-cost producer specializes in A. Correct export limit to production of A and payment available in B; trade conserved. Beyond-PPF consumption not proof of preference-based welfare. | Corrected |
+| 20 — Tariffs | Small-country, fixed world price below autarky. Pdom=min(Pworld+tariff,Pautarky); imports=max(0,Qd−Qs); revenue=tariff×imports; triangle surpluses and free-trade-relative DWL. Prohibitive tariff: zero imports/revenue. | Checked |
+| 20 — Trade Policy Showdown | Seven scenario answers reviewed; tariff example imports=105−65=40; $6×40=$240; possible score 28. Dynamic status/selected team controls improved. | Reviewed |
+| 20 — World Trade Arena | Agreement memberships reviewed; indices and score weights fictional. Cumulative tariff increases described in percentage points; log now reports actual bounded changes. Not a prediction of economy-wide jobs or country performance. | Corrected |
+
+## Numerical checks executed
+- 35,803 independent arithmetic assertions passed across scarcity, circular flow, budget, PPF, supply/demand, midpoint elasticity, industry adjustment, monopoly, price discrimination, coffee competition, oligopoly, HHI, natural monopoly, externalities, insurance, trade and tariffs.
+- 19,425 cost-curve parameter combinations checked for nonnegative MC.
+- 1,537 price/cost combinations checked for the common Chapter 8 firm model, comparing each optimum against 281 alternative output quantities. No greater sampled profit found; shutdown and break-even minima verified.
+- 7,481 checks for total cost/revenue/profit, including root consistency and output choices across prices $5–$14.
+- These were independent reference-model calculations, not automated end-to-end browser executions of every control. Pizza, AI timeline, and policy games received source/model review rather than exhaustive scenario sweep.
+
+## Accessibility checks completed
+All 27 HTML pages: English language, one main heading and one main landmark, skip link, labeled static inputs, valid static for/aria-labelledby/aria-describedby/aria-controls references, no duplicate static IDs, named or decorative-hidden static SVG elements. All 25 executable inline scripts parsed without syntax errors; menu and toolkit are script-free. Native controls, visible focus, meaningful link text, keyboard tab patterns, selected states, chart labels/line patterns and numeric alternatives retained or improved. The older toolkit now links to maintained pages instead of embedding duplicates.
+
+## Browser and manual verification outstanding
+This source-level review did not execute a browser-based axe audit or test NVDA, JAWS or VoiceOver. No formal WCAG 2.2 AA conformance claim is made. To run the optional browser audit locally, from the repository root with Node 20+:
+
+    npm install --no-save playwright @axe-core/playwright
+    npx playwright install chromium
+    node qa/browser-check.mjs
+
+The runner opens each page, scans rendered initial views and visible tabs, checks JavaScript errors and narrow viewport overflow, and writes browser-review-results.json. Manually verify keyboard-only operation including sliders/games, focus at 200% zoom, screen-reader output and dynamic announcements, contrast, meaningful chart line styles/labels, touch target sizes, table alternatives, and print/download controls. Verify graph geometry visually against data at boundaries. Automated scanning is not a substitute for assistive-technology testing.
+
+## Historical data and policy references
+- [NVIDIA Q1 FY2024](https://investor.nvidia.com/news/press-release-details/2023/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2024/), [Q1 FY2025](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025), [Q4 FY2025](https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2025/).
+- [TSMC 2023 annual report](https://investor.tsmc.com/static/annualReports/2023/english/index.html), [2025 report](https://investor.tsmc.com/static/annualReports/2025/english/index.html), [Q3 2026](https://investor.tsmc.com/english/quarterly-results/2026/q3).
+- [TrendForce June 2023](https://www.trendforce.com/presscenter/news/20230621-11728.html), [Epoch AI chip price estimates](https://epoch.ai/data/ai-chip-sales-documentation/methodology).
+- [DOJ/FTC merger guidelines](https://www.justice.gov/atr/2023-merger-guidelines); [HHI explanation](https://www.justice.gov/atr/herfindahl-hirschman-index).
+- [RCEP Secretariat](https://rcepsec.org/), [EU member countries](https://european-union.europa.eu/principles-countries-history/country-profiles_en), [USMCA](https://ustr.gov/trade-agreements/free-trade-agreements/united-states-mexico-canada-agreement), [Canada CPTPP](https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/cptpp-ptpgp/index.aspx?lang=eng). Trade agreements are time-sensitive, and the arena uses a November 2026 teaching snapshot.

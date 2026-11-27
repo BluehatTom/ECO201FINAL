@@ -10,3 +10,7 @@ Final ECO 201 interactive learning labs and classroom games, Fall 2026. Open `in
 ## GitHub Pages
 
 In Settings > Pages, select Deploy from a branch, main, /(root). The intended public URL is https://bluehattom.github.io/ECO201FINAL/.
+
+## Review and testing
+
+See [QA-REVIEW.md](QA-REVIEW.md) for the per-lab accuracy review, corrections, numerical checks, source references, and remaining manual accessibility checks. The [browser test runner](qa/browser-check.mjs) can be used to scan the rendered pages locally. Source-level checks are not a WCAG conformance certificate.
