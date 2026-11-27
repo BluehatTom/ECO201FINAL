@@ -315,6 +315,30 @@
       "supplementary": false
     },
     {
+      "id": "business-finance",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter17/business-financing.html",
+      "chapter": "Chapter 17",
+      "title": "Finance Your Business Game",
+      "topics": "Retained earnings, loans, bonds, angel and venture capital, primary stock issuance, dilution, debt service, business liquidity, and corporate governance.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
+      "id": "investment-risk",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter17/investment-risk-return.html",
+      "chapter": "Chapter 17",
+      "title": "Investment, Risk & Return Simulator",
+      "topics": "Portfolio allocation and diversification, hypothetical risk and return, liquidity, total return, bond pricing and yield, compound growth, and recurring savings.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
       "id": "comparative",
       "repo": "ECO201",
       "source_path": "Chapter19/comparative-advantage-trade-lab.html",
