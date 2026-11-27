@@ -78,6 +78,42 @@
       "supplementary": false
     },
     {
+      "id": "labor-market",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter04/labor-market-minimum-wage.html",
+      "chapter": "Chapter 4",
+      "title": "Labor Market & Minimum Wage Simulator",
+      "topics": "Labor demand and supply, wages and employment, simultaneous shifts, binding and nonbinding wage floors, excess labor supply.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
+      "id": "financial-capital",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter04/financial-capital-market.html",
+      "chapter": "Chapter 4",
+      "title": "Financial Capital Market Explorer",
+      "topics": "Borrowers and lenders, interest rates, savings and borrowing shifts, government borrowing, foreign capital, and binding interest-rate ceilings.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
+      "id": "utility-shopping",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter06/utility-maximization.html",
+      "chapter": "Chapter 6",
+      "title": "Utility Maximization Shopping Game",
+      "topics": "Total and marginal utility, marginal utility per dollar, constrained optimal bundles, price and income changes, and behavioral economics.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
       "id": "pizza",
       "repo": "SimTests",
       "source_path": "pizza_shop_production_function_lab.html",
@@ -230,6 +266,18 @@
       "title": "Externalities & Public Goods Policy Lab",
       "topics": "Pollution, negative externalities, market versus socially efficient output, corrective policy, public goods, and free riding.",
       "supplementary": false
+    },
+    {
+      "id": "hiring-monopsony",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter14/hiring-and-monopsony.html",
+      "chapter": "Chapter 14",
+      "title": "Hiring Decisions, MRP & Monopsony",
+      "topics": "Marginal product and marginal revenue product, competitive wages, monopsony, marginal labor cost, wage floors, unions, bilateral monopoly, immigration and discrimination.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
     },
     {
       "id": "uncertainty",
