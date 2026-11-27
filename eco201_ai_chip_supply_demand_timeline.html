@@ -138,7 +138,7 @@ button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#
 button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
 button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
 </style></head>
-<body>
+<body><a class="eco201-skip" href="#main">Skip to interactive lab</a>
 <div class="eco201-masthead"><div><span class="eco201-institution">Miami University</span><span class="eco201-context">Department of Commerce &nbsp;·&nbsp; ECO 201 &nbsp;·&nbsp; Chapter 3</span></div><a href="index.html">All learning labs</a></div>
 
 <header class="hero" data-eco201-original-header>
@@ -149,7 +149,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     <span class="hero-note">Price per AI chip vs. quantity of AI chips · NOT stock prices</span>
   </div>
 </header>
-<main class="frame">
+<main id="main" tabindex="-1" class="frame">
   <section class="timeline-panel" aria-labelledby="timelineLabel">
     <div class="timeline-header">
       <div>
@@ -171,9 +171,9 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       <h2 id="chartHeader">AI accelerator chips: price and quantity</h2>
       <p class="chart-sub">Price = dollars per AI accelerator chip (vertical). Quantity = chips sold per quarter (horizontal). Both numeric axes are <strong>illustrative model values</strong>.</p>
       <div class="legend" aria-hidden="true">
-        <span class="legend-item"><svg class="legend-swatch" viewBox="0 0 39 14"><path d="M2 7 H37" stroke="#ab402e" stroke-width="4" stroke-dasharray="10 5"/></svg>Demand (D): downward</span>
-        <span class="legend-item"><svg class="legend-swatch" viewBox="0 0 39 14"><path d="M2 7 H37" stroke="#006b85" stroke-width="4"/></svg>Supply (S): upward</span>
-        <span class="legend-item"><svg class="legend-swatch" viewBox="0 0 39 14"><path d="M2 7 H37" stroke="#65758b" stroke-width="2" stroke-dasharray="2 5"/></svg>2022 reference</span>
+        <span class="legend-item"><svg class="legend-swatch" viewBox="0 0 39 14" aria-hidden="true" focusable="false"><path d="M2 7 H37" stroke="#ab402e" stroke-width="4" stroke-dasharray="10 5"/></svg>Demand (D): downward</span>
+        <span class="legend-item"><svg class="legend-swatch" viewBox="0 0 39 14" aria-hidden="true" focusable="false"><path d="M2 7 H37" stroke="#006b85" stroke-width="4"/></svg>Supply (S): upward</span>
+        <span class="legend-item"><svg class="legend-swatch" viewBox="0 0 39 14" aria-hidden="true" focusable="false"><path d="M2 7 H37" stroke="#65758b" stroke-width="2" stroke-dasharray="2 5"/></svg>2022 reference</span>
       </div>
       <svg id="graph" viewBox="0 0 900 555" role="img" aria-labelledby="chartTitle chartDescription" xmlns="http://www.w3.org/2000/svg">
         <title id="chartTitle">Supply and demand for AI accelerator chips, price per chip on the vertical axis and quarterly chip quantity on the horizontal axis</title>

@@ -98,10 +98,10 @@ button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#
 button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
 button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
 </style></head>
-<body>
+<body><a class="eco201-skip" href="#main">Skip to interactive lab</a>
 <div class="eco201-masthead"><div><span class="eco201-institution">Miami University</span><span class="eco201-context">Department of Commerce &nbsp;·&nbsp; ECO 201 &nbsp;·&nbsp; Chapters 3 and 5</span></div><a href="index.html">All learning labs</a></div>
 
-<main class="app">
+<main id="main" tabindex="-1" class="app">
   <header class="card" data-eco201-original-header>
     <h1>Supply &amp; Demand Explorer</h1>
     <p class="small">Four tools: curve shifters, an interactive custom market, an S/D equation calculator, and a dedicated elasticity calculator with dynamic graphs.</p>
@@ -163,7 +163,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       <div id="shiftSummary" class="callout" aria-live="polite"><strong>Choose a shifter.</strong><p>Then select whether it increases or decreases. The graph starts at the original market equilibrium.</p></div>
       <div class="card">
         <strong>Equilibrium effect</strong>
-        <table><tbody id="shiftResults"><tr><td>Price</td><td>20.0</td><td>20.0</td></tr><tr><td>Quantity</td><td>60.0</td><td>60.0</td></tr></tbody></table>
+        <table><caption>Equilibrium comparison</caption><thead><tr><th scope="col">Outcome</th><th scope="col">Original</th><th scope="col">After shift</th></tr></thead><tbody id="shiftResults"><tr><th scope="row">Price</th><td>20.0</td><td>20.0</td></tr><tr><th scope="row">Quantity</th><td>60.0</td><td>60.0</td></tr></tbody></table>
       </div>
     </div>
   </section>
@@ -607,7 +607,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       const note=factor==='income'?(inferior?' Because this is an inferior good, demand moves opposite income.':' Because this is a normal good, demand moves with income.') : '';
       byId('shiftSummary').innerHTML='<strong>'+factors[factor].name+' '+verb+'.</strong><p>'+curveName+' shifts <strong>'+move+'</strong>.'+note+'</p><p>Equilibrium price '+directionText(P0,P1)+' and equilibrium quantity '+directionText(Q0,Q1)+'.</p>';
     }
-    byId('shiftResults').innerHTML='<tr><td>Price</td><td>'+P0.toFixed(1)+'</td><td>'+P1.toFixed(1)+'</td></tr><tr><td>Quantity</td><td>'+Q0.toFixed(1)+'</td><td>'+Q1.toFixed(1)+'</td></tr>';
+    byId('shiftResults').innerHTML='<tr><th scope="row">Price</th><td>'+P0.toFixed(1)+'</td><td>'+P1.toFixed(1)+'</td></tr><tr><th scope="row">Quantity</th><td>'+Q0.toFixed(1)+'</td><td>'+Q1.toFixed(1)+'</td></tr>';
     byId('shiftGraphDesc').textContent=!factor?'Choose a market shifter to display its effect.':factors[factor].name+' changes. Equilibrium price '+P1.toFixed(1)+' and quantity '+Q1.toFixed(1)+'.';
   }
 
@@ -628,7 +628,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     const p=(A-C)/(b+d),q=A-b*p,interior=p>=0&&q>0;
     const D=v=>Math.max(0,A-b*v),S=v=>Math.max(0,C+d*v),hasTest=Number.isFinite(testP),qd=hasTest?D(testP):null,qs=hasTest?S(testP):null;
     const gap=hasTest?Math.abs(qd-qs):null,state=!hasTest?'No test price':qd>qs+.000001?'Shortage':qs>qd+.000001?'Surplus':qd===0&&qs===0?'No trade (both quantities are zero)':'Market clears';
-    const eqText=interior?'Equilibrium price '+p.toFixed(2)+', quantity '+q.toFixed(2)+'.':p<0?'No positive interior equilibrium. The unconstrained linear intersection has a negative price; at a zero price, available supply exceeds demand. The nonnegative-price model does not predict a positive market-clearing price.':'No positive interior equilibrium. The unconstrained linear intersection has a nonpositive quantity. At nonnegative prices, a zero-trade outcome may occur.';
+    const eqText=interior?'Equilibrium price '+p.toFixed(2)+', quantity '+q.toFixed(2)+'.':p<0?'No positive interior equilibrium. The unconstrained linear intersection has a negative price; the nonnegative-price model does not predict a positive market-clearing price. At zero price, compare the nonnegative demand and supply quantities to determine whether there is excess supply or zero trade.':'No positive interior equilibrium. The unconstrained linear intersection has a nonpositive quantity. At nonnegative prices, a zero-trade outcome may occur.';
     const testText=hasTest?'At price '+testP.toFixed(2)+': Qd = '+qd.toFixed(2)+', Qs = '+qs.toFixed(2)+'. '+state+((state==='Shortage'||state==='Surplus')?' of '+gap.toFixed(2)+' units':'')+'.':'Enter a test price to compare quantities demanded and supplied.';
     const maxP=Math.max(10,hasTest?testP*1.15:0,interior?p*1.4:0,A>0?A/b*1.05:0,C<0?-C/d*1.05:0);
     const maxQ=Math.max(10,D(0),S(maxP),interior?q:0,hasTest?qd:0,hasTest?qs:0)*1.12;
@@ -646,7 +646,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   function renderCustom(){
     const [a,b,c,d,ds,ss,testP]=['customA','customB','customC','customD','customDSNum','customSSNum','customPriceNum'].map(validNumber);
     const err=byId('customError');
-    if([a,b,c,d,ds,ss,testP].some(v=>!Number.isFinite(v))||b<=0||d<=0||testP<0){err.textContent='Enter finite numbers (magnitude at most 1,000,000), positive response coefficients and a nonnegative test price.';clearMarket('customGraph',['customSummary','customTest','customElasticity'],err.textContent);return;}
+    if([a,b,c,d,ds,ss,testP].some(v=>!Number.isFinite(v))||b<.0001||d<.0001||testP<0){err.textContent='Enter finite numbers (magnitude at most 1,000,000), response coefficients of at least 0.0001 and a nonnegative test price.';clearMarket('customGraph',['customSummary','customTest','customElasticity'],err.textContent);return;}
     err.textContent='';const A=a+ds,C=c+ss,m=marketResult(A,b,C,d,testP);paintMarket('customGraph',m,testP);
     byId('customSummary').innerHTML='<strong>Market result</strong><p>'+m.eqText+'</p><p class="small">Qd = max(0, '+A.toFixed(2)+' − '+b.toFixed(2)+'P)<br>Qs = max(0, '+C.toFixed(2)+' + '+d.toFixed(2)+'P)</p>';
     const ed=m.qd>0?b*testP/m.qd:NaN,es=m.qs>0?d*testP/m.qs:NaN;
@@ -662,7 +662,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   function renderCalculator(){
     const [a,b,c,d]=['calcA','calcB','calcC','calcD'].map(validNumber);
     const blank=byId('calcPrice').value.trim()==='',testP=blank?NaN:validNumber('calcPrice'),err=byId('calcError');
-    if([a,b,c,d].some(v=>!Number.isFinite(v))||b<=0||d<=0||(!blank&&(!Number.isFinite(testP)||testP<0))){err.textContent='Enter finite numbers (magnitude at most 1,000,000), positive response coefficients, and a nonnegative optional test price.';clearMarket('calcGraph',['calcEquilibrium','calcPriceResult','calcEquations','calcMath'],err.textContent);return;}
+    if([a,b,c,d].some(v=>!Number.isFinite(v))||b<.0001||d<.0001||(!blank&&(!Number.isFinite(testP)||testP<0))){err.textContent='Enter finite numbers (magnitude at most 1,000,000), response coefficients of at least 0.0001, and a nonnegative optional test price.';clearMarket('calcGraph',['calcEquilibrium','calcPriceResult','calcEquations','calcMath'],err.textContent);return;}
     err.textContent='';const m=marketResult(a,b,c,d,testP);paintMarket('calcGraph',m,testP);
     byId('calcEquilibrium').innerHTML='<strong>Market result</strong><p>'+m.eqText+'</p>';
     byId('calcPriceResult').textContent=m.testText;

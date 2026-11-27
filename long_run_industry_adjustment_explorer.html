@@ -106,10 +106,10 @@ button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#
 button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
 button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
 </style></head>
-<body>
+<body><a class="eco201-skip" href="#main">Skip to interactive lab</a>
 <div class="eco201-masthead"><div><span class="eco201-institution">Miami University</span><span class="eco201-context">Department of Commerce &nbsp;·&nbsp; ECO 201 &nbsp;·&nbsp; Chapter 8</span></div><a href="index.html">All learning labs</a></div><h1 class="eco201-page-title">Long-Run Industry Adjustment Explorer</h1>
 
-<div id="lrsLab">
+<main id="main" tabindex="-1"><div id="lrsLab"><section class="card" style="margin-bottom:1rem"><h2>Equilibrium comparison</h2><p class="small muted">Quantities are total market output, not one firm’s production.</p><div style="overflow:auto"><table style="border-collapse:collapse;width:100%"><caption>Exact outcomes rounded to two decimal places</caption><thead><tr><th scope="col">Stage</th><th scope="col">Quantity</th><th scope="col">Price</th></tr></thead><tbody id="equilibrium-comparison"></tbody></table></div></section>
   <div class="layout">
     <section class="card">
       <div class="toprow">
@@ -187,9 +187,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     </div>
     <p class="small muted mt"><strong>Important:</strong> LRS describes the industry's long-run relationship between price and total industry output. It is not the supply curve of an individual firm.</p>
   </section>
-</div>
-
-<script>
+</div></main><script>
 (()=>{
   const root=document.getElementById('lrsLab');
   const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
@@ -312,6 +310,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     const e1=initialEq();
     const esr=shortRunEq();
     const e2=longRunEq();
+    $("#equilibrium-comparison").innerHTML=[["Initial",e1],["Short run",esr],["Long run",e2]].map(([label,e])=>`<tr><th scope="row">${label}</th><td>${e.q.toFixed(2)}</td><td>${e.p.toFixed(2)}</td></tr>`).join("");
 
     grid.innerHTML='';
     axes.innerHTML='';

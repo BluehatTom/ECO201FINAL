@@ -519,8 +519,8 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       <aside class="card">
         <h2>Change the Inputs</h2>
         <div class="mode-row" aria-label="Choose simulation mode">
-          <button class="mode-btn active" id="shortMode">Short run</button>
-          <button class="mode-btn" id="longMode">Long run</button>
+          <button class="mode-btn active" id="shortMode" aria-pressed="true" type="button">Short run</button>
+          <button class="mode-btn" id="longMode" aria-pressed="false" type="button">Long run</button>
         </div>
         <p class="hint" id="modeHelp"><b>Short run:</b> ovens are fixed. Add workers and watch marginal product eventually fall.</p>
 
@@ -1161,12 +1161,12 @@ function update(){
 
 els.shortMode.addEventListener('click',()=>{
   mode='short'; els.ovens.disabled=true;
-  els.shortMode.classList.add('active');els.longMode.classList.remove('active');
+  els.shortMode.classList.add('active');els.longMode.classList.remove('active');els.shortMode.setAttribute('aria-pressed','true');els.longMode.setAttribute('aria-pressed','false');
   els.modeHelp.innerHTML='<b>Short run:</b> ovens are fixed. Add workers and watch marginal product eventually fall.';
 });
 els.longMode.addEventListener('click',()=>{
   mode='long'; els.ovens.disabled=false;
-  els.longMode.classList.add('active');els.shortMode.classList.remove('active');
+  els.longMode.classList.add('active');els.shortMode.classList.remove('active');els.longMode.setAttribute('aria-pressed','true');els.shortMode.setAttribute('aria-pressed','false');
   els.modeHelp.innerHTML='<b>Long run:</b> all inputs can change. Try adding workers and ovens together.';
 });
 document.getElementById('resetBtn').addEventListener('click',()=>{
