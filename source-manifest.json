@@ -339,6 +339,30 @@
       "created_for": "Fall 2026 final review"
     },
     {
+      "id": "special-interest",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter18/special-interest-lobbying.html",
+      "chapter": "Chapter 18",
+      "title": "Special Interest & Lobbying Game",
+      "topics": "Concentrated benefits, dispersed costs, collective action, rational ignorance, rent-seeking, pork-barrel spending and logrolling.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
+      "id": "voting-paradox",
+      "repo": "ECO201FINAL",
+      "source_path": null,
+      "source_commit": null,
+      "destination_path": "Chapter18/voting-paradox.html",
+      "chapter": "Chapter 18",
+      "title": "Voting Paradox & Public Choice Game",
+      "topics": "Preference rankings, plurality, pairwise majority rule, Condorcet winners, voting cycles, agenda setting, ties and alternative collective decision rules.",
+      "supplementary": false,
+      "created_for": "Fall 2026 final review"
+    },
+    {
       "id": "comparative",
       "repo": "ECO201",
       "source_path": "Chapter19/comparative-advantage-trade-lab.html",
