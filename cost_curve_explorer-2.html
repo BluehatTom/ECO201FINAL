@@ -70,6 +70,8 @@ header[data-eco201-original-header] .brand+.crumb,header[data-eco201-original-he
 button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
 button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
 button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+</style><style>
+.grid2>*,.grid-half>*{min-width:0}.panel{overflow-wrap:anywhere}.panel details{overflow:auto}
 </style></head>
 <body><a class="eco201-skip" href="#main">Skip to interactive lab</a>
 <div class="eco201-masthead"><div><span class="eco201-institution">Miami University</span><span class="eco201-context">Department of Commerce &nbsp;·&nbsp; ECO 201 &nbsp;·&nbsp; Chapter 7</span></div><a href="index.html">All learning labs</a></div><h1 class="eco201-page-title">Cost Curve Explorer</h1>
@@ -85,7 +87,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
         <button type="button" id="resetBtn">Reset</button>
       </div>
 
-      <div class="svgwrap">
+      <div class="svgwrap" role="region" tabindex="0" aria-label="Scrollable cost curves">
         <svg id="chart" viewBox="0 0 720 430" role="img" aria-labelledby="chartTitle chartDesc">
           <title id="chartTitle">Interactive average total cost, average variable cost, and marginal cost graph</title>
           <desc id="chartDesc">Output is shown on the horizontal axis and cost per unit on the vertical axis. Average total cost is a solid line, average variable cost is dashed, and marginal cost is dotted. Controls alter the cost data.</desc>
@@ -112,7 +114,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       <div style="margin-top:16px">
         <label for="qSlider"><strong>Explore an output level: <output id="qOut" for="qSlider">60</output> units</strong></label>
         <input id="qSlider" type="range" min="15" max="100" step="1" value="60" aria-describedby="qHelp">
-        <p id="qHelp" class="small muted">Move this slider to compare the marginal cost of the next unit with the firm's current average costs.</p>
+        <p id="qHelp" class="small muted">Move this slider to compare the marginal cost at the selected output with the firm's current average costs.</p>
       </div>
 
       <div id="readout" class="metrics" aria-live="polite"></div>
@@ -195,7 +197,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
   <section class="panel" style="margin-top:16px">
     <h2>Cost data</h2>
     <p class="small muted">The selected row changes with the output slider. A full table is available below for students who prefer the numerical representation.</p>
-    <div style="overflow-x:auto">
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Selected cost values">
       <table>
         <caption class="sr-only">Cost values at the currently selected output level</caption>
         <thead><tr><th scope="col">Output Q</th><th scope="col">Fixed cost/unit</th><th scope="col">AVC</th><th scope="col">ATC</th><th scope="col">MC</th></tr></thead>
@@ -204,7 +206,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     </div>
     <details>
       <summary>Show full data table, output 20 through 100</summary>
-      <div style="overflow-x:auto">
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Full cost schedule">
         <table>
           <caption class="sr-only">Average total cost, average variable cost, marginal cost, and fixed cost per unit at selected output levels</caption>
           <thead><tr><th scope="col">Output Q</th><th scope="col">Fixed cost/unit</th><th scope="col">AVC</th><th scope="col">ATC</th><th scope="col">MC</th></tr></thead>
@@ -251,12 +253,12 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     const q=+qSlider.value,v=vals(q),xx=x(q);selection.appendChild(el('line',{x1:xx,y1:T,x2:xx,y2:B,class:'guide'}));
     [['atc','var(--viz-series-2)'],['avc','var(--viz-series-3)'],['mc','var(--viz-series-4)']].forEach(([k,col])=>selection.appendChild(el('circle',{cx:xx,cy:y(v[k]),r:5,fill:col,class:'selectedDot'})));
     const end=d[d.length-1];[['ATC','atc',-12],['AVC','avc',4],['MC','mc',0]].forEach(([txt,k,off])=>labels.appendChild(el('text',{x:R-6,y:clamp(y(end[k])+off,T+12,B-6),'text-anchor':'end','font-size':'13','font-weight':'700',fill:k==='atc'?'var(--viz-series-2)':k==='avc'?'var(--viz-series-3)':'var(--viz-series-4)'},txt)));
-    $('#readout').innerHTML=`<div class="metric atcKey"><div class="small muted">Average total cost</div><div style="font-size:1.25rem;font-weight:700">${money(v.atc)}</div><div class="small">per unit</div></div><div class="metric avcKey"><div class="small muted">Average variable cost</div><div style="font-size:1.25rem;font-weight:700">${money(v.avc)}</div><div class="small">per unit</div></div><div class="metric mcKey"><div class="small muted">Marginal cost</div><div style="font-size:1.25rem;font-weight:700">${money(v.mc)}</div><div class="small">next unit</div></div>`;
+    $('#readout').innerHTML=`<div class="metric atcKey"><div class="small muted">Average total cost</div><div style="font-size:1.25rem;font-weight:700">${money(v.atc)}</div><div class="small">per unit</div></div><div class="metric avcKey"><div class="small muted">Average variable cost</div><div style="font-size:1.25rem;font-weight:700">${money(v.avc)}</div><div class="small">per unit</div></div><div class="metric mcKey"><div class="small muted">Marginal cost</div><div style="font-size:1.25rem;font-weight:700">${money(v.mc)}</div><div class="small">at this output</div></div>`;
     const relation=(avg)=>Math.abs(v.mc-avg)<1e-7?'is at its minimum':v.mc<avg?'is falling':'is rising';let msg='At Q = '+q+', AVC '+relation(v.avc)+'; ATC '+relation(v.atc)+'. These are local continuous-output relationships.';
     $('#interpretation').innerHTML='<strong>What the graph is saying:</strong> '+msg;
     $('#mins').innerHTML=`<strong>Calculated minima:</strong><br>AVC is minimized at Q = ${mA.q.toFixed(2)}, where MC = AVC at ${money(mA.avc)}${mA.q<QMIN||mA.q>QMAX?' (outside the plotted range)':''}.<br>ATC is minimized at Q = ${mT.q.toFixed(2)}, where MC = ATC at ${money(mT.atc)}${mT.q<QMIN||mT.q>QMAX?' (outside the plotted range)':''}.`;
     $('#dataRow').innerHTML=`<tr><th scope="row">${q}</th><td>${money(v.afc)}</td><td>${money(v.avc)}</td><td>${money(v.atc)}</td><td>${money(v.mc)}</td></tr>`;
-    qSlider.setAttribute('aria-valuetext',`Output ${q} units. Average total cost ${money(v.atc)} per unit. Average variable cost ${money(v.avc)} per unit. Marginal cost ${money(v.mc)} for the next unit.`);
+    qSlider.setAttribute('aria-valuetext',`Output ${q} units. Average total cost ${money(v.atc)} per unit. Average variable cost ${money(v.avc)} per unit. Marginal cost ${money(v.mc)} at this output.`);
     svg.setAttribute('aria-label',`Cost graph at output ${q}. Average total cost ${money(v.atc)}, average variable cost ${money(v.avc)}, marginal cost ${money(v.mc)}.`);
     renderFullTable();
   }

@@ -95,7 +95,7 @@ input[type=checkbox],input[type=radio]{width:19px;height:19px;accent-color:var(-
 .report-note{font-size:.85rem;color:var(--muted);margin:14px 0}
 footer{margin-top:15px;color:#445468;font-size:.82rem}
 #printReport{display:none}
-@media(max-width:850px){.workspace{grid-template-columns:1fr}.slider-panel{flex-direction:row;justify-content:space-around;flex-wrap:wrap;text-align:left}.slider-panel input[type=range]{writing-mode:horizontal-tb;direction:ltr;height:35px;min-height:35px;width:min(300px,90vw)}.slider-panel button{width:auto;margin:0}.slider-panel .bound{display:none}.metricgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.challenge-grid{grid-template-columns:1fr}}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.slider-panel{flex-direction:row;justify-content:space-around;flex-wrap:wrap;text-align:left}.slider-panel input[type=range]{writing-mode:horizontal-tb;direction:ltr;height:35px;min-height:35px;width:min(300px,100%)}.slider-panel button{width:auto;margin:0}.slider-panel .bound{display:none}.metricgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.challenge-grid{grid-template-columns:1fr}}
 @media(max-width:600px){main{padding:15px 11px 35px}.top{padding:10px 11px}.metricgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.welfare dl{grid-template-columns:repeat(2,minmax(0,1fr))}.identity{grid-template-columns:1fr}.chart-scroll svg{width:670px;min-width:670px}}
 @media print{@page{size:letter;margin:.65in}body{background:white;font-size:11pt}body>header,body>main{display:none!important}#printReport{display:block!important;line-height:1.5}#printReport h1{font-size:20pt}#printReport h2{font-size:13pt;margin:14px 0 6px}#printReport table{font-size:10pt}#printReport th,#printReport td{padding:5px}#printReport .printmeta{margin:0 0 8px}#printReport .printsmall{font-size:10pt}}
 </style>
@@ -130,6 +130,8 @@ header[data-eco201-original-header] .brand+.crumb,header[data-eco201-original-he
 button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
 button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
 button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+</style><style>
+.workspace>*{min-width:0}.slider-panel input{max-width:100%}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to lab</a>
@@ -163,7 +165,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
 </div>
 <div class="graph-panel">
 <h3>Domestic supply and demand</h3>
-<div class="chart-scroll"><svg id="chart" viewBox="0 0 740 380" role="img" aria-label="Demand and supply curves with world price, domestic market price, and marked quantity supplied and demanded. Exact values appear in the table below."></svg></div>
+<div class="chart-scroll" tabindex="0" role="region" aria-label="Scrollable tariff diagram"><svg id="chart" viewBox="0 0 740 380" role="img" aria-label="Demand and supply curves with world price, domestic market price, and marked quantity supplied and demanded. Exact values appear in the table below."></svg></div>
 <div class="legend" aria-label="Graph line legend">
 <span class="legend-item"><i class="key demand" aria-hidden="true"></i> Demand (solid)</span>
 <span class="legend-item"><i class="key supply" aria-hidden="true"></i> Domestic supply (dashed)</span>
@@ -180,7 +182,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
 <div class="metric"><strong id="revenueMetric">$0</strong><span>Government tariff revenue</span></div>
 </div>
 <div id="marketMessage" class="status" role="status" aria-live="polite"></div>
-<div class="table-wrap data"><h3>Compare free trade with this tariff</h3><table><caption>Exact numerical outcomes (also describes the graph)</caption><thead><tr><th scope="col">Measure</th><th scope="col">Free trade</th><th scope="col">With selected tariff</th><th scope="col">Change</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<div class="table-wrap data" tabindex="0" role="region" aria-label="Tariff outcomes"><h3>Compare free trade with this tariff</h3><table><caption>Exact numerical outcomes (also describes the graph)</caption><thead><tr><th scope="col">Measure</th><th scope="col">Free trade</th><th scope="col">With selected tariff</th><th scope="col">Change</th></tr></thead><tbody id="comparison"></tbody></table></div>
 <label class="checkrow"><input type="checkbox" id="showWelfare"> Show additional economics: surplus and deadweight loss</label>
 <div id="welfare" class="welfare" hidden>
 <p><strong>Economic surplus:</strong> The tariff redistributes some benefits but also reduces total surplus in this simple model.</p>

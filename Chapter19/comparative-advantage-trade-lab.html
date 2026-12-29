@@ -165,7 +165,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
 <option value="scooters">Electric scooters and T-shirts — Canada / Mexico</option>
 </select>
 <p id="context" class="small"></p>
-<div class="tablewrap"><table aria-describedby="capacityHelp"><caption>Maximum output with the same fixed resources</caption><thead><tr><th scope="col">Country</th><th scope="col" id="capA">Good 1</th><th scope="col" id="capB">Good 2</th></tr></thead><tbody id="capacityRows"></tbody></table></div>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Production limits"><table aria-describedby="capacityHelp"><caption>Maximum output with the same fixed resources</caption><thead><tr><th scope="col">Country</th><th scope="col" id="capA">Good 1</th><th scope="col" id="capB">Good 2</th></tr></thead><tbody id="capacityRows"></tbody></table></div>
 <p id="capacityHelp" class="small">If a country produces only one good, it reaches that good's maximum. It can also produce a mix. Opportunity costs are constant within this simplified model.</p>
 </section>
 
@@ -173,7 +173,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
 <h2 id="costTitle">1. Calculate opportunity cost</h2>
 <p>To find the cost of producing <strong>one unit of Good 1</strong>, divide the maximum output of Good 2 by the maximum output of Good 1.</p>
 <p><strong>Formula:</strong> Opportunity cost of 1 Good 1 = Maximum Good 2 ÷ Maximum Good 1</p>
-<div class="tablewrap"><table><caption>Opportunity cost, absolute advantage, and comparative advantage</caption><thead><tr><th scope="col">Country</th><th scope="col">Cost of 1 Good 1</th><th scope="col">Cost of 1 Good 2</th></tr></thead><tbody id="costRows"></tbody></table></div>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Opportunity costs"><table><caption>Opportunity cost, absolute advantage, and comparative advantage</caption><thead><tr><th scope="col">Country</th><th scope="col">Cost of 1 Good 1</th><th scope="col">Cost of 1 Good 2</th></tr></thead><tbody id="costRows"></tbody></table></div>
 <p id="advantageText" class="note"></p>
 <details><summary>Show the arithmetic</summary><p id="arithmetic"></p></details>
 </section>
@@ -191,7 +191,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
         <span class="slider-unit" id="rateUnits">Good 2 per Good 1</span>
         <div class="vertical-track">
           <span class="end-value">High <span id="rateMax">5</span></span>
-          <input id="rate" type="range" min="0.1" max="5" step="0.1" value="1.5" aria-orientation="vertical" aria-describedby="rateUnits rateHelp">
+          <input id="rate" type="range" min="0.1" max="5" step="0.05" value="1.5" aria-orientation="vertical" aria-describedby="rateUnits rateHelp">
           <span class="end-value">Low <span id="rateMin">0.1</span></span>
         </div>
         <p id="rateHelp" class="slider-help">Move up to pay more Good 2 for one Good 1.</p>
@@ -232,7 +232,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
 </div>
 <details class="trade-details">
 <summary>Show exact numerical results and economic explanation</summary>
-<div class="tablewrap"><table><caption>Exact numerical outcomes (accessible alternative to the graphs)</caption><thead><tr><th scope="col">Country</th><th scope="col">Before: Good 1 / Good 2</th><th scope="col">After: production, Good 1 / Good 2</th><th scope="col">After: consumption, Good 1 / Good 2</th><th scope="col">Consumption vs. own PPF</th></tr></thead><tbody id="outcomes"></tbody></table></div>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Trade outcomes"><table><caption>Exact numerical outcomes (accessible alternative to the graphs)</caption><thead><tr><th scope="col">Country</th><th scope="col">Before: Good 1 / Good 2</th><th scope="col">After: production, Good 1 / Good 2</th><th scope="col">After: consumption, Good 1 / Good 2</th><th scope="col">Consumption vs. own PPF</th></tr></thead><tbody id="outcomes"></tbody></table></div>
 <p class="small">A point beyond a country's PPF represents a production combination it cannot make alone. It shows potential gains from trade, not a guarantee that every individual is better off or that both goods increase compared with the original mix.</p>
 </details>
 </section>
@@ -308,6 +308,7 @@ function loadScenario(){
  rate.value=String(current.rate);
  $("rateMin").textContent=fmt(Number(rate.min));
  $("rateMax").textContent=fmt(Number(rate.max));
+ quantity.max=String(current.max[low][0]);
  quantity.value=String(current.quantity);
  $("reflection").value="";
  update();

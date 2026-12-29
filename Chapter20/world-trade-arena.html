@@ -138,6 +138,8 @@ header[data-eco201-original-header] .brand+.crumb,header[data-eco201-original-he
 button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
 button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
 button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+</style><style>
+.game-grid>*,.game-layout-right>*,.controls>*,.controls select,.controls input{min-width:0;max-width:100%}.card{overflow-wrap:anywhere}.map-header select{max-width:100%}.map-area{max-width:100%}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to trade game</a>
@@ -181,7 +183,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
 </section>
 <section class="card">
 <h2>Trade diplomacy and actions</h2>
-<div class="tablewrap"><table aria-label="Actions involving trading partners"><thead><tr><th scope="col">Partner</th><th scope="col">Relationship</th><th scope="col">Game status</th></tr></thead><tbody id="partnersTable"></tbody></table></div>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Trade relationships"><table aria-label="Actions involving trading partners"><thead><tr><th scope="col">Partner</th><th scope="col">Relationship</th><th scope="col">Game status</th></tr></thead><tbody id="partnersTable"></tbody></table></div>
 <details><summary>See how the simulation works</summary>
 <p class="instruction">This is a teaching game, not an economic forecasting model. Each policy has preset directional effects: tariffs typically raise domestic prices and help competing producers but reduce some imports; retaliation can reduce exports. Quotas limit quantity without automatically collecting tariff revenue. Trade deals lower barriers but can increase competition for protected firms. Subsidies can support production but cost taxpayers. Diversification may improve resilience but has up-front costs.</p>
 <p class="instruction">For transparency: effects are expressed as game-index points, not empirical percentages. The partner's response depends on the policy, the game's relationship score, and whether a conflict already exists. Changes accumulate over six turns. The balanced score combines outcomes rather than representing any official economic statistic.</p>
@@ -204,7 +206,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
 </section>
 <section class="card">
 <h2>Save your results</h2>
-<div class="controls" style="grid-template-columns:1fr 1fr">
+<div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr))">
 <div><label for="firstName">First name</label><input id="firstName" type="text" autocomplete="given-name" maxlength="50"></div>
 <div><label for="lastName">Last name</label><input id="lastName" type="text" autocomplete="family-name" maxlength="50"></div>
 </div>
@@ -315,7 +317,7 @@ function mapInit(){
  lands.appendChild(frag);
  var pins=$("pins");
  economies.forEach(function(e){
- var g=makeSVG("g",{class:"pin","data-econ":e.id,role:"button",tabindex:"0","aria-label":"Select "+e.name+" as trading partner",transform:"translate("+px(e.lon)+","+py(e.lat)+")"});
+ var g=makeSVG("g",{class:"pin","data-econ":e.id,role:"button",tabindex:"0","aria-label":e.short+" — Select "+e.name+" as trading partner",transform:"translate("+px(e.lon)+","+py(e.lat)+")"});
  g.appendChild(makeSVG("circle",{r:14}));
  g.appendChild(makeSVG("text",{y:4.3},e.short));
  g.appendChild(makeSVG("title",{},e.name));
@@ -349,6 +351,11 @@ function renderMap(){
  });
  $("pins").querySelectorAll(".pin").forEach(function(o){
   var e=o.getAttribute("data-econ");
+  var place=pin(e),own=e===st.actor;
+  o.setAttribute("aria-label",place.short+" — "+(own?place.name+", your economy":"Select "+place.name+" as trading partner"));
+  o.setAttribute("aria-disabled",String(own));
+  o.setAttribute("tabindex",own?"-1":"0");
+  o.setAttribute("aria-pressed",String(e===target));
   o.setAttribute("class","pin"+(e===st.actor?" player":e===target?" partner":""));
   o.setAttribute("opacity",e===st.actor||e===target?"1":".87");
  });

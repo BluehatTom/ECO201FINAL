@@ -493,26 +493,28 @@ header[data-eco201-original-header] .brand+.crumb,header[data-eco201-original-he
 button.primary,.primary-button,.btn-primary{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
 button.primary:hover,.primary-button:hover,.btn-primary:hover{background:#AD102A!important}
 button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-nav button[aria-pressed="true"]{background:#C41230!important;color:#fff!important;border-color:#C41230!important}
+</style><style>
+@media(max-width:480px){.game-layout,.game-stats,.upgrade{grid-template-columns:minmax(0,1fr)}.game-panel,.upgrade-list,.upgrade,.game-actions>*{min-width:0;overflow-wrap:anywhere}.game-actions{flex-wrap:wrap}}
 </style></head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to main content</a>
 <div class="eco201-masthead"><div><span class="eco201-institution">Miami University</span><span class="eco201-context">Department of Commerce &nbsp;·&nbsp; ECO 201 &nbsp;·&nbsp; Chapter 7</span></div><a href="index.html">All learning labs</a></div>
 
-<div class="wrap" id="mainContent" tabindex="-1">
+<main class="wrap" id="mainContent" tabindex="-1">
   <header data-eco201-original-header>
     <h1>Pizza Shop Production Function Lab</h1>
     <p>Explore how workers, ovens, ingredients, technology, and organization affect the number of pizzas a shop can produce in one four-hour shift.</p>
     <span class="badge">Interactive microeconomics simulator • illustrative teaching model</span>
   </header>
 
-  <nav class="tabs" aria-label="App sections">
+  <div role="tablist" class="tabs" aria-label="App sections">
     <button class="tab" role="tab" aria-selected="true" aria-controls="live" id="tab-live">Live Shop</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="table" id="tab-table">TP / MP / AP Table</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="scenarios" id="tab-scenarios">What Happens If…?</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="rush" id="tab-rush">Pizza Rush Game</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="costs" id="tab-costs">Cost Curves</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="concepts" id="tab-concepts">Production Function 101</button>
-  </nav>
+  </div>
 
   <section class="tabpanel" id="live" role="tabpanel" aria-labelledby="tab-live" tabindex="0">
     <div class="grid">
@@ -571,7 +573,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
         <button class="small-btn" id="resetBtn" style="width:100%;margin-top:14px">Reset shop</button>
       </aside>
 
-      <main>
+      <div>
         <div class="card">
           <div class="metrics">
             <div class="metric current">
@@ -626,7 +628,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
           </div>
           <p class="footer-note" id="accessibleSummary" aria-live="polite"></p>
         </div>
-      </main>
+      </div>
     </div>
   </section>
 
@@ -634,7 +636,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     <div class="card">
       <h2>Total Product, Marginal Product, and Average Product</h2>
       <p>Keep the other inputs fixed and add workers one at a time. This is the classic <b>short-run</b> production-function view. The default data follow the standard textbook relationship: MP rises at first, then declines; TP keeps rising while MP is positive, reaches its maximum when MP is about zero, and falls when MP becomes negative.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Product per worker and total output">
         <table>
           <thead><tr><th>Workers</th><th>Total Product (TP)</th><th>Marginal Product (MP)</th><th>Average Product (AP)</th><th>What is happening?</th></tr></thead>
           <tbody id="prodTable"></tbody>
@@ -936,7 +938,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       <p>The concept explains why “hire more workers” is not automatically the best production decision. The answer may instead be “add another oven,” “change the layout,” “improve the process,” or “fix the ingredient bottleneck.”</p>
     </div>
   </section>
-</div>
+</main>
 
 <script>
 const els = {
@@ -1128,7 +1130,8 @@ function buildTable(){
     if(w===0) note='No labor';
     else if(prevMP!==null && mp>prevMP) note='Specialization / rising MP';
     else if(prevMP!==null && mp<prevMP){note='Diminishing MP'; if(firstDiminish===null) firstDiminish=w;}
-    else if(w>0) note='MP unchanged';
+    else if(w===1) note='First worker';
+    else note='MP unchanged';
     html += `<tr class="${w===L?'current-row':''}"><td>${w}</td><td>${q}</td><td>${w===0?'—':mp}</td><td>${w===0?'—':ap.toFixed(1)}</td><td>${note}</td></tr>`;
     if(w>0) prevMP=mp;
   }

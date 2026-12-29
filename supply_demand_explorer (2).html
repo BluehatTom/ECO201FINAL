@@ -151,7 +151,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       </div>
     </div>
 
-    <div class="chart-wrap">
+    <div class="chart-wrap" tabindex="0" role="region" aria-label="Curve shifts">
       <svg id="shiftGraph" viewBox="0 0 700 420" role="img" aria-labelledby="shiftGraphTitle shiftGraphDesc">
         <title id="shiftGraphTitle">Supply and demand curve shifter</title>
         <desc id="shiftGraphDesc">Interactive graph showing supply or demand shifts and the resulting equilibrium.</desc>
@@ -210,7 +210,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       </div>
     </div>
 
-    <div class="chart-wrap">
+    <div class="chart-wrap" tabindex="0" role="region" aria-label="Custom market">
       <svg id="customGraph" viewBox="0 0 700 420" role="img" aria-labelledby="customGraphTitle customGraphDesc">
         <title id="customGraphTitle">Custom supply and demand graph</title>
         <desc id="customGraphDesc">Interactive custom market graph showing equilibrium and a test-price line.</desc>
@@ -272,7 +272,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
       <p id="calcError" class="small" role="alert"></p>
     </form>
 
-    <div class="chart-wrap">
+    <div class="chart-wrap" tabindex="0" role="region" aria-label="Equation calculator">
       <svg id="calcGraph" viewBox="0 0 700 420" role="img" aria-labelledby="calcGraphTitle calcGraphDesc">
         <title id="calcGraphTitle">Supply and demand calculator graph</title>
         <desc id="calcGraphDesc">Graph generated from the entered demand and supply equations.</desc>
@@ -331,7 +331,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
 
       <p id="elasticError" class="small" role="alert" style="margin-top:8px"></p>
 
-      <div class="chart-wrap" style="margin-top:12px">
+      <div class="chart-wrap" style="margin-top:12px" tabindex="0" role="region" aria-label="Elasticity graph">
         <svg id="elasticGraph" viewBox="0 0 700 420" role="img" aria-labelledby="elasticGraphTitle elasticGraphDesc">
           <title id="elasticGraphTitle">Elasticity example supply and demand graph</title>
           <desc id="elasticGraphDesc">Dynamic graph illustrating the entered elasticity example.</desc>
@@ -629,7 +629,7 @@ button[role="tab"][aria-selected="true"],button.tab[aria-selected="true"],.mode-
     const D=v=>Math.max(0,A-b*v),S=v=>Math.max(0,C+d*v),hasTest=Number.isFinite(testP),qd=hasTest?D(testP):null,qs=hasTest?S(testP):null;
     const gap=hasTest?Math.abs(qd-qs):null,state=!hasTest?'No test price':qd>qs+.000001?'Shortage':qs>qd+.000001?'Surplus':qd===0&&qs===0?'No trade (both quantities are zero)':'Market clears';
     const eqText=interior?'Equilibrium price '+p.toFixed(2)+', quantity '+q.toFixed(2)+'.':p<0?'No positive interior equilibrium. The unconstrained linear intersection has a negative price; the nonnegative-price model does not predict a positive market-clearing price. At zero price, compare the nonnegative demand and supply quantities to determine whether there is excess supply or zero trade.':'No positive interior equilibrium. The unconstrained linear intersection has a nonpositive quantity. At nonnegative prices, a zero-trade outcome may occur.';
-    const testText=hasTest?'At price '+testP.toFixed(2)+': Qd = '+qNumber(d.toPrecision(8)).toString()+', Qs = '+qs.toFixed(2)+'. '+state+((state==='Shortage'||state==='Surplus')?' of '+gap.toFixed(2)+' units':'')+'.':'Enter a test price to compare quantities demanded and supplied.';
+    const testText=hasTest?'At price '+testP.toFixed(2)+': Qd = '+qd.toFixed(2)+', Qs = '+qs.toFixed(2)+'. '+state+((state==='Shortage'||state==='Surplus')?' of '+gap.toFixed(2)+' units':'')+'.':'Enter a test price to compare quantities demanded and supplied.';
     const maxP=Math.max(10,hasTest?testP*1.15:0,interior?p*1.4:0,A>0?A/b*1.05:0,C<0?-C/d*1.05:0);
     const maxQ=Math.max(10,D(0),S(maxP),interior?q:0,hasTest?qd:0,hasTest?qs:0)*1.12;
     return {p,q,interior,D,S,hasTest,qd,qs,state,gap,eqText,testText,maxP,maxQ};
